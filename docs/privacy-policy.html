@@ -4,49 +4,111 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — PKU Sync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 760px;
-      margin: 40px auto;
-      padding: 0 20px 60px;
-      color: #0f172a;
-      line-height: 1.7;
+    :root {
+      --paper: #f5f2eb;
+      --paper-alt: #ebe6db;
+      --ink: #171715;
+      --ink-muted: #58554d;
+      --rule: #d6d0c4;
+      --forest: #1b5e42;
     }
-    h1, h2 { color: #0f766e; }
-    h1 { margin-bottom: 8px; }
-    .meta { color: #64748b; margin-bottom: 28px; }
-    a { color: #0f766e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.68;
+      padding: 40px 24px 72px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .back {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--forest);
+      text-decoration: none;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--rule);
+    }
+    section {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    p { color: var(--ink-muted); font-size: 0.96rem; }
+    code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85em;
+      background: var(--paper-alt);
+      padding: 1px 6px;
+      border-radius: 3px;
+      color: var(--ink);
+    }
   </style>
 </head>
 <body>
-  <h1>PKU Sync Privacy Policy</h1>
-  <p class="meta">Last updated: November 2026</p>
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; Back to PKU Sync</a>
+    <h1>Privacy Policy</h1>
+    <p class="meta">PKU Sync · Last updated November 2026</p>
 
-  <h2>1. On-Device Data Only</h2>
-  <p>
-    PKU Sync is a privacy-first, open-source Android application. All nutrition data read from <strong>Android Health Connect</strong> (protein, calories, and meal types) and all preferences you configure (daily exchange limits, gym protein targets, GMP presets, and manual adjustments) are processed and stored <strong>exclusively on your device</strong>.
-  </p>
+    <section>
+      <h2>1. On-Device Data Only</h2>
+      <p>
+        PKU Sync is a privacy-first, open-source Android application. All nutrition records read from <strong>Android Health Connect</strong> (protein, calories, and meal types) and all settings you enter (daily exchange limits, gym protein targets, GMP presets, and manual tweaks) are processed and stored <strong>exclusively on your device</strong>.
+      </p>
+    </section>
 
-  <h2>2. Zero Tracking &amp; Zero Data Sharing</h2>
-  <p>
-    PKU Sync does not contain analytics, advertising SDKs, telemetry, or user accounts. We do not collect, sell, rent, or transmit your Health Connect data to any developer server or third party.
-  </p>
+    <section>
+      <h2>2. Zero Tracking &amp; Zero Data Sharing</h2>
+      <p>
+        PKU Sync contains no analytics, advertising SDKs, crash trackers, or user accounts. We do not collect, sell, rent, or transmit your Health Connect data to any server or third party.
+      </p>
+    </section>
 
-  <h2>3. Optional Public MyFitnessPal Diary Sync</h2>
-  <p>
-    If you voluntarily enter a public MyFitnessPal username in Settings to enable Per-Food breakdown mode, the app makes a direct, client-side HTTPS request from your device to <code>https://www.myfitnesspal.com/food/diary/&lt;username&gt;</code> solely to display your own logged foods on your device. No credentials are collected or stored by PKU Sync.
-  </p>
+    <section>
+      <h2>3. Optional Public MyFitnessPal Diary Sync</h2>
+      <p>
+        If you voluntarily enter a public MyFitnessPal username in Settings to enable Per-Food breakdown mode, the app sends a direct HTTPS request from your device to <code>https://www.myfitnesspal.com/food/diary/&lt;username&gt;</code> solely to display your logged foods locally. PKU Sync never asks for or stores MyFitnessPal passwords or login tokens.
+      </p>
+    </section>
 
-  <h2>4. Health Connect Permissions</h2>
-  <p>
-    PKU Sync requests <code>READ_NUTRITION</code> (and optionally <code>READ_HEALTH_DATA_IN_BACKGROUND</code> to keep your Home Screen Widget updated). You can revoke these permissions at any time from your Android device's Health Connect settings, or delete all local app data by uninstalling the app.
-  </p>
+    <section>
+      <h2>4. Health Connect Permissions</h2>
+      <p>
+        PKU Sync requests <code>READ_NUTRITION</code> (and optionally <code>READ_HEALTH_DATA_IN_BACKGROUND</code> to refresh your Home Screen Widget automatically). You can revoke these permissions at any time inside Android's Health Connect settings, or remove all local app data by uninstalling the app.
+      </p>
+    </section>
 
-  <h2>5. Contact &amp; Source Code</h2>
-  <p>
-    Because PKU Sync is open source, anyone can inspect the complete source code on GitHub to verify these privacy guarantees.
-  </p>
-  <p><a href="index.html">&larr; Back to PKU Sync</a></p>
+    <section>
+      <h2>5. Open Source Verification</h2>
+      <p>
+        The complete source code is publicly auditable on GitHub under the MIT License so anyone in the PKU community can verify these privacy commitments.
+      </p>
+    </section>
+  </div>
 </body>
 </html>

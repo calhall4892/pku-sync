@@ -4,205 +4,894 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PKU Sync — NHS PKU Exchanges &amp; Gym Protein for MyFitnessPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #14b8a6;
-      --primary-dark: #0f766e;
-      --accent: #3b82f6;
-      --warn-bg: rgba(217, 119, 6, 0.14);
-      --warn-border: #d97706;
+      --paper: #f5f2eb;
+      --paper-alt: #ebe6db;
+      --paper-card: #fcfbf8;
+      --ink: #171715;
+      --ink-muted: #58554d;
+      --ink-faint: #847f74;
+      --rule: #d6d0c4;
+      --rule-strong: #bfb7a7;
+      --forest: #1b5e42;
+      --forest-soft: #e3efe9;
+      --cobalt: #234b8a;
+      --cobalt-soft: #e4ecf8;
+      --terracotta: #b84a27;
+      --terracotta-soft: #f7e6df;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 24px 16px 64px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 860px; margin: 0 auto; }
-    header {
-      text-align: center;
-      padding: 40px 20px 32px;
-      border-bottom: 1px solid var(--border);
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(20, 184, 166, 0.16);
-      color: var(--primary);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 14px;
+
+    .serif {
+      font-family: "Fraunces", Georgia, serif;
+      font-optical-sizing: auto;
     }
-    h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; margin-bottom: 12px; }
-    .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 640px; margin: 0 auto 28px; }
-    .cta-group { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-    .btn {
-      display: inline-block;
-      padding: 14px 24px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1rem;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
-    .btn-primary { background: var(--primary); color: #042f2e; }
-    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin: 36px 0;
+
+    /* Top editorial masthead */
+    .masthead {
+      border-bottom: 1px solid var(--rule);
+      padding: 18px 0;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--primary); }
-    .card p { color: var(--muted); font-size: 0.94rem; }
-    section { margin-top: 40px; }
-    h2 { font-size: 1.45rem; margin-bottom: 14px; }
-    ol.steps {
-      list-style: none;
-      counter-reset: step;
-      display: grid;
-      gap: 12px;
-    }
-    ol.steps li {
-      counter-increment: step;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px 16px 56px;
-      position: relative;
-      color: var(--muted);
-    }
-    ol.steps li strong { color: var(--text); }
-    ol.steps li::before {
-      content: counter(step);
-      position: absolute;
-      left: 16px;
-      top: 16px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--primary-dark);
-      color: #fff;
+
+    .masthead-inner {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-weight: 700;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-name {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      border: 1px solid var(--rule-strong);
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover { color: var(--ink); }
+
+    /* Asymmetric split hero */
+    .hero {
+      padding: 56px 0 64px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.35rem, 4.6vw, 3.65rem);
+      font-weight: 500;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--forest);
+    }
+
+    .hero-copy {
+      font-size: 1.06rem;
+      color: var(--ink-muted);
+      max-width: 52ch;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--ink);
+      color: var(--paper-card);
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-download:hover {
+      background: var(--forest);
+      transform: translateY(-1px);
+    }
+
+    .btn-download svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .link-subtle {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 2px;
+      transition: border-color 0.15s ease;
+    }
+
+    .link-subtle:hover { border-color: var(--ink); }
+
+    .spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive live companion preview */
+    .device-preview {
+      background: var(--paper-card);
+      border: 1px solid var(--rule-strong);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 8px 8px 0 var(--paper-alt);
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .preview-title {
       font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
-    .disclaimer {
-      margin-top: 36px;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      border-radius: 14px;
-      padding: 16px 18px;
+
+    .preview-status {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--forest);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--forest);
+      display: inline-block;
+    }
+
+    .metric-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .metric-box {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 14px;
+      background: var(--paper);
+    }
+
+    .metric-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .metric-value.green { color: var(--forest); }
+    .metric-value.amber { color: var(--terracotta); }
+    .metric-value.cobalt { color: var(--cobalt); }
+
+    .metric-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .bar-track {
+      height: 6px;
+      background: var(--rule);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 10px;
+      display: flex;
+    }
+
+    .bar-fill-green { background: var(--forest); height: 100%; transition: width 0.2s ease; }
+    .bar-fill-amber { background: var(--terracotta); height: 100%; transition: width 0.2s ease; }
+    .bar-fill-cobalt { background: var(--cobalt); height: 100%; transition: width 0.2s ease; }
+
+    .preview-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: var(--ink);
+      color: var(--paper-card);
+    }
+
+    .tweak-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .tweak-btn {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 4px;
+      background: var(--paper-card);
+      color: var(--ink);
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .tweak-btn:hover { background: var(--paper-alt); }
+
+    .ledger-rows {
+      border-top: 1px solid var(--rule);
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 2px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.84rem;
+      gap: 12px;
+    }
+
+    .ledger-row:last-child { border-bottom: none; }
+
+    .row-name { font-weight: 600; color: var(--ink); }
+    .row-meta { font-size: 0.74rem; color: var(--ink-muted); }
+
+    .row-right {
+      text-align: right;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .tag-sub { background: var(--cobalt-soft); color: var(--cobalt); }
+    .tag-free { background: var(--forest-soft); color: var(--forest); }
+    .tag-nat { background: var(--paper-alt); color: var(--ink-muted); }
+
+    /* Ruled 3-column editorial band */
+    .band-alt {
+      background: var(--paper-alt);
+      border-bottom: 1px solid var(--rule);
+      padding: 56px 0;
+    }
+
+    .band-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 32px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .band-caption {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .col-item {
+      padding: 24px 24px 8px 0;
+      border-right: 1px solid var(--rule-strong);
+    }
+
+    .col-item:not(:first-child) { padding-left: 24px; }
+    .col-item:last-child { border-right: none; padding-right: 0; }
+
+    .col-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--terracotta);
+      margin-bottom: 10px;
+    }
+
+    .col-item h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .col-item p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Setup section: sticky left, ruled list right */
+    .setup-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .setup-intro p {
+      margin-top: 12px;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .step-list {
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .step-idx {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--forest);
+      padding-top: 2px;
+    }
+
+    .step-row h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .step-row p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .step-row code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84em;
+      background: var(--paper-alt);
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--ink);
+    }
+
+    /* Clinical note + Roadmap */
+    .bottom-section {
+      padding: 48px 0 56px;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .clinical-note {
+      border-left: 3px solid var(--terracotta);
+      padding: 4px 0 4px 20px;
+    }
+
+    .clinical-note h3 {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--terracotta);
+      margin-bottom: 8px;
+    }
+
+    .clinical-note p {
       font-size: 0.9rem;
-      color: #fde68a;
+      color: var(--ink-muted);
     }
+
+    .roadmap-box {
+      border: 1px solid var(--rule-strong);
+      border-radius: 6px;
+      padding: 20px;
+      background: var(--paper-card);
+    }
+
+    .roadmap-box h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .roadmap-box p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
     footer {
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
+      border-top: 1px solid var(--rule);
+      padding: 24px 0 40px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
     }
-    footer a { color: var(--primary); text-decoration: none; margin: 0 10px; }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (max-width: 880px) {
+      .hero-grid,
+      .setup-grid,
+      .bottom-grid,
+      .three-col {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .col-item {
+        border-right: none;
+        border-bottom: 1px solid var(--rule-strong);
+        padding: 20px 0 !important;
+      }
+
+      .col-item:last-child { border-bottom: none; }
+
+      nav { gap: 14px; font-size: 0.84rem; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="badge">Free &amp; Open Source · Built for the PKU Community</span>
-      <h1>PKU Sync</h1>
-      <p class="subtitle">
-        Track <strong>NHS / NSPKU PKU Exchanges</strong> and <strong>Total Gym Protein</strong> side-by-side on Android—using your existing <strong>MyFitnessPal</strong> diary with zero double-logging.
-      </p>
-      <div class="cta-group">
-        <a id="download-apk" class="btn btn-primary" href="../releases/latest/download/pku-sync-latest.apk">
-          Download Latest Android APK
-        </a>
-        <a id="releases-link" class="btn btn-secondary" href="../releases">
-          View All Releases &amp; Source
-        </a>
-      </div>
-    </header>
-
-    <div class="grid">
-      <div class="card">
-        <h3>Zero Double-Logging</h3>
-        <p>Keep using MyFitnessPal's massive food database (free tier supported). PKU Sync reads your meals automatically via Android Health Connect.</p>
-      </div>
-      <div class="card">
-        <h3>Natural vs. Substitute Split</h3>
-        <p>Separates natural food protein (NHS exchanges: 1g ≈ 1 ex = 50mg Phe) from PKU protein substitutes (like PKU air 20 &amp; PKU sphere 20) while summing both for your gym protein target.</p>
-      </div>
-      <div class="card">
-        <h3>Per-Meal &amp; Per-Food Views</h3>
-        <p>Toggle between meal-level summaries and individual food breakdowns (with optional MFP Public Diary sync) and tap any food to mark NSPKU Free Foods or Substitutes.</p>
-      </div>
-      <div class="card">
-        <h3>Home Widget &amp; Fold Ready</h3>
-        <p>Glanceable Home Screen widget updates every 15 minutes in the background, plus an adaptive split layout for foldable phones.</p>
-      </div>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#">
+        <span class="brand-name">PKU Sync</span>
+        <span class="brand-tag">Android · MIT</span>
+      </a>
+      <nav>
+        <a href="#how-it-works">How it works</a>
+        <a href="#setup">Setup</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a id="nav-repo" href="../">GitHub ↗</a>
+      </nav>
     </div>
+  </header>
 
-    <section>
-      <h2>How to Set Up in 3 Minutes</h2>
-      <ol class="steps">
-        <li>
-          <strong>Install the APK:</strong> Tap <em>Download Latest Android APK</em> above on your Android phone and open the downloaded file to install.
-        </li>
-        <li>
-          <strong>Add a 5th Meal Slot in MyFitnessPal:</strong> Open MFP → <em>More → Settings → Diary Settings → Customize Meal Names</em> and add a slot named <strong>PKU Substitutes</strong>. Log your amino acid / GMP protein substitutes there.
-        </li>
-        <li>
-          <strong>Enable Health Connect Sync:</strong> In MFP → <em>More → Apps &amp; Devices → Health Connect</em>, allow <strong>Write Nutrition</strong>. Then open PKU Sync and grant <strong>Read Nutrition</strong> (+ Background Read for widget updates).
-        </li>
-        <li>
-          <strong>Optional — Unlock Per-Food Breakdown:</strong> On <em>myfitnesspal.com</em> → <em>Settings → Diary Settings → Diary Sharing</em>, choose <strong>Public</strong>, then enter your MFP username inside PKU Sync's Settings.
-        </li>
-      </ol>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">MyFitnessPal + Android Health Connect</p>
+          <h1>Track gym protein without losing count of your <em>PKU exchanges</em>.</h1>
+          <p class="hero-copy">
+            MyFitnessPal lumps natural food protein and Phe-free PKU protein substitutes into one number. PKU Sync reads your diary automatically via Health Connect—giving you NHS exchanges and total gym protein side by side, with zero double-logging.
+          </p>
+          <div class="actions">
+            <a id="download-apk" class="btn-download" href="../releases/latest/download/pku-sync-latest.apk">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download Android APK
+            </a>
+            <a id="releases-link" class="link-subtle" href="../releases">View releases &amp; changelog ↗</a>
+          </div>
+          <div class="spec-strip">
+            <span>Android 9+ &amp; Foldables</span>
+            <span>Free MFP tier compatible</span>
+            <span>100% on-device · No account</span>
+          </div>
+        </div>
+
+        <!-- Interactive preview of the actual companion UI -->
+        <aside class="device-preview" aria-label="Interactive preview of PKU Sync">
+          <div class="preview-top">
+            <span class="preview-title">Live Preview · Today</span>
+            <span class="preview-status"><span class="dot"></span>Health Connect</span>
+          </div>
+
+          <div class="metric-pair">
+            <div class="metric-box">
+              <div class="metric-label">NHS Exchanges</div>
+              <div id="ex-value" class="metric-value green">9.5 / 12.0</div>
+              <div id="ex-sub" class="metric-sub">2.5 exchanges left</div>
+              <div class="bar-track">
+                <div id="ex-bar" class="bar-fill-green" style="width: 79%;"></div>
+              </div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Gym Protein</div>
+              <div class="metric-value cobalt">109.5g</div>
+              <div class="metric-sub">Nat 9.5g · Sub 100g</div>
+              <div class="bar-track">
+                <div class="bar-fill-green" style="width: 7%;"></div>
+                <div class="bar-fill-cobalt" style="width: 77%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-controls">
+            <div class="segmented" role="tablist" aria-label="Breakdown mode">
+              <button id="btn-meal" class="active" type="button" onclick="setMode('meal')">Per Meal</button>
+              <button id="btn-food" type="button" onclick="setMode('food')">Per Food</button>
+            </div>
+            <div class="tweak-control">
+              <span>Veg tweak</span>
+              <button class="tweak-btn" type="button" onclick="adjustEx(-0.5)" aria-label="Subtract 0.5 exchange">−</button>
+              <span id="tweak-readout" class="mono">0.0</span>
+              <button class="tweak-btn" type="button" onclick="adjustEx(0.5)" aria-label="Add 0.5 exchange">+</button>
+            </div>
+          </div>
+
+          <div id="ledger-body" class="ledger-rows"></div>
+        </aside>
+      </div>
     </section>
 
-    <div class="disclaimer">
-      <strong>Medical Disclaimer:</strong> PKU Sync is an open-source personal companion tool based on UK NHS/NSPKU exchange conventions (1g natural protein ≈ 1 exchange = 50mg Phe) and configurable GMP substitute presets (e.g. Vitaflo PKU sphere 20). It is not a certified medical device. Always confirm your exchange allowance and GMP substitute rules with your NHS metabolic dietitian.
-    </div>
+    <section id="how-it-works" class="band-alt">
+      <div class="wrap">
+        <div class="band-header">
+          <h2>Built around how PKU actually works</h2>
+          <span class="band-caption">UK NHS / NSPKU standard · 1g natural protein ≈ 1 ex = 50mg Phe</span>
+        </div>
 
-    <footer>
-      <a href="privacy-policy.html">Privacy Policy</a> ·
-      <a href="ROADMAP.md">Play Store &amp; iOS Roadmap</a> ·
-      <a id="repo-link" href="../">GitHub Repository</a>
-    </footer>
-  </div>
+        <div class="three-col">
+          <div class="col-item">
+            <div class="col-num">01 / ONE LOGGING APP</div>
+            <h3>Keep MyFitnessPal's database</h3>
+            <p>
+              Add a free 5th meal slot called <strong>PKU Substitutes</strong> in MyFitnessPal. Regular meals count toward exchanges; substitutes count strictly toward your gym protein total.
+            </p>
+          </div>
+
+          <div class="col-item">
+            <div class="col-num">02 / GMP &amp; AMINO ACID READY</div>
+            <h3>Built for PKU air &amp; PKU sphere</h3>
+            <p>
+              Amino acid formulas (0mg Phe) stay at zero exchanges. Taking GMP substitutes like <em>PKU sphere 20</em>? Toggle optional residual Phe presets (36mg powder / 30mg liquid) in Settings.
+            </p>
+          </div>
+
+          <div class="col-item">
+            <div class="col-num">03 / MEAL OR FOOD DETAIL</div>
+            <h3>Switch views &amp; flag free foods</h3>
+            <p>
+              Use Health Connect for rock-solid meal totals and a 15-minute background Home Screen widget—or link your public MFP diary to inspect individual foods and tag NSPKU Free Foods in one tap.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup" class="setup-section">
+      <div class="wrap setup-grid">
+        <div class="setup-intro">
+          <h2>Up and running in 3 minutes</h2>
+          <p>
+            No account creation, no subscription, and no servers sitting in the middle. Everything stays locally on your Android phone.
+          </p>
+        </div>
+
+        <div class="step-list">
+          <div class="step-row">
+            <div class="step-idx">01</div>
+            <div>
+              <h3>Install the APK on Android</h3>
+              <p>Download the latest release above and open the file on your phone (Android 9+ with Health Connect built in on Android 14/15/16).</p>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-idx">02</div>
+            <div>
+              <h3>Add a 5th meal slot in MyFitnessPal</h3>
+              <p>Open MFP → <code>More → Settings → Diary Settings → Customize Meal Names</code>. Create a slot named <code>PKU Substitutes</code> and log your daily pouches/bottles there.</p>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-idx">03</div>
+            <div>
+              <h3>Connect Health Connect &amp; add the widget</h3>
+              <p>Enable <strong>Write Nutrition</strong> inside MFP's Health Connect settings, then grant <strong>Read Nutrition</strong> (+ Background Read) in PKU Sync and drop the widget on your home screen.</p>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-idx">04</div>
+            <div>
+              <h3>Optional: unlock Per-Food breakdown</h3>
+              <p>On <code>myfitnesspal.com</code>, set Diary Sharing to <strong>Public</strong> and enter your MFP username inside PKU Sync's Settings to see every food item individually.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-section">
+      <div class="wrap bottom-grid">
+        <div class="clinical-note">
+          <h3>Clinical Note</h3>
+          <p>
+            PKU Sync is an independent, open-source tracking companion built around UK NHS &amp; NSPKU exchange guidelines (1g natural protein ≈ 1 exchange = 50mg Phenylalanine). It is not a certified medical device. Always confirm your exchange allowance, NSPKU Amber/Green fruit &amp; veg rules, and GMP substitute allowances with your NHS metabolic dietitian.
+          </p>
+        </div>
+
+        <div class="roadmap-box">
+          <h3>Play Store &amp; iOS Standalone</h3>
+          <p>
+            The core PKU engine is written in pure Kotlin so it can grow into a Google Play release and a future standalone iOS/Android app with barcode scanning.
+          </p>
+          <a id="roadmap-link" class="link-subtle" href="ROADMAP.md">Read the roadmap ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>PKU Sync · Released under the MIT License for the PKU community.</span>
+      <div class="footer-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a id="footer-roadmap" href="ROADMAP.md">Roadmap</a>
+        <a id="footer-repo" href="../">Source Code</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    // Automatically resolve GitHub repo & release URLs when hosted on *.github.io/<repo>/
+    // Interactive preview state
+    var mode = "meal";
+    var manualTweak = 0.0;
+    var baseExchanges = 9.5;
+    var limit = 12.0;
+
+    var mealRows = [
+      { name: "Breakfast", meta: "320 kcal", right: "2.0g · 2.0 ex", tag: "Natural", cls: "tag-nat" },
+      { name: "Lunch", meta: "410 kcal", right: "4.5g · 4.5 ex", tag: "Natural", cls: "tag-nat" },
+      { name: "Dinner", meta: "390 kcal", right: "3.0g · 3.0 ex", tag: "Natural", cls: "tag-nat" },
+      { name: "PKU Substitutes", meta: "3× air 20 + 2× sphere 20", right: "100.0g · 0.0 ex", tag: "Substitute", cls: "tag-sub" }
+    ];
+
+    var foodRows = [
+      { name: "Cornflakes (28g)", meta: "Breakfast", right: "2.0g · 2.0 ex", tag: "Natural", cls: "tag-nat" },
+      { name: "Jacket Potato (200g)", meta: "Lunch", right: "4.5g · 4.5 ex", tag: "Natural", cls: "tag-nat" },
+      { name: "Mixed Berries (100g)", meta: "Snacks", right: "0.6g · 0.0 ex", tag: "NSPKU Free", cls: "tag-free" },
+      { name: "Vitaflo PKU air 20 (×3)", meta: "PKU Substitutes", right: "60.0g · 0.0 ex", tag: "Substitute", cls: "tag-sub" },
+      { name: "Vitaflo PKU sphere 20 (×2)", meta: "PKU Substitutes", right: "40.0g · 0.0 ex", tag: "Substitute", cls: "tag-sub" }
+    ];
+
+    function renderPreview() {
+      var used = Math.max(0, baseExchanges + manualTweak);
+      var rem = limit - used;
+      var pct = Math.min(100, (used / limit) * 100);
+      var exVal = document.getElementById("ex-value");
+      var exSub = document.getElementById("ex-sub");
+      var exBar = document.getElementById("ex-bar");
+
+      exVal.textContent = used.toFixed(1) + " / " + limit.toFixed(1);
+      document.getElementById("tweak-readout").textContent = (manualTweak > 0 ? "+" : "") + manualTweak.toFixed(1);
+
+      if (used > limit) {
+        exVal.className = "metric-value amber";
+        exBar.className = "bar-fill-amber";
+        exSub.textContent = "Over by " + Math.abs(rem).toFixed(1) + " exchanges";
+      } else {
+        exVal.className = "metric-value green";
+        exBar.className = "bar-fill-green";
+        exSub.textContent = rem.toFixed(1) + " exchanges left";
+      }
+      exBar.style.width = pct + "%";
+
+      var rows = mode === "meal" ? mealRows : foodRows;
+      var container = document.getElementById("ledger-body");
+      container.innerHTML = rows.map(function (r) {
+        return '<div class="ledger-row">' +
+          '<div><div class="row-name">' + r.name + '<span class="tag-pill ' + r.cls + '">' + r.tag + '</span></div>' +
+          '<div class="row-meta">' + r.meta + '</div></div>' +
+          '<div class="row-right">' + r.right + '</div></div>';
+      }).join("");
+    }
+
+    function setMode(next) {
+      mode = next;
+      document.getElementById("btn-meal").className = next === "meal" ? "active" : "";
+      document.getElementById("btn-food").className = next === "food" ? "active" : "";
+      renderPreview();
+    }
+
+    function adjustEx(delta) {
+      manualTweak = Math.max(-5, Math.min(5, manualTweak + delta));
+      renderPreview();
+    }
+
+    renderPreview();
+
+    // Auto-resolve GitHub repository and latest release APK links on *.github.io/<repo>/
     (function () {
       var host = window.location.hostname;
       if (host.endsWith(".github.io")) {
         var user = host.replace(".github.io", "");
-        var pathParts = window.location.pathname.split("/").filter(Boolean);
-        if (pathParts.length > 0) {
-          var repo = pathParts[0];
+        var parts = window.location.pathname.split("/").filter(Boolean);
+        if (parts.length > 0) {
+          var repo = parts[0];
           var repoUrl = "https://github.com/" + user + "/" + repo;
           document.getElementById("download-apk").href = repoUrl + "/releases/latest/download/pku-sync-latest.apk";
           document.getElementById("releases-link").href = repoUrl + "/releases";
-          document.getElementById("repo-link").href = repoUrl;
+          document.getElementById("nav-repo").href = repoUrl;
+          document.getElementById("footer-repo").href = repoUrl;
+          document.getElementById("roadmap-link").href = repoUrl + "/blob/main/docs/ROADMAP.md";
+          document.getElementById("footer-roadmap").href = repoUrl + "/blob/main/docs/ROADMAP.md";
         }
       }
     })();
