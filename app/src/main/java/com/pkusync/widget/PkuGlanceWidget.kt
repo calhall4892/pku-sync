@@ -19,6 +19,7 @@ import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.updateAll
 import androidx.glance.background
+import androidx.glance.color.ColorProvider
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
@@ -31,7 +32,6 @@ import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import androidx.glance.unit.ColorProvider
 import com.pkusync.data.HealthConnectRepository
 import com.pkusync.data.NutritionSyncRepository
 import com.pkusync.data.SettingsRepository
@@ -79,9 +79,9 @@ class PkuGlanceWidget : GlanceAppWidget() {
             (snapshot.exchangesUsed / snapshot.exchangesLimit) >= 0.8
 
         val exchangeAccent = when {
-            isOver -> ColorProvider(Color(0xFFDC2626))
-            isNear -> ColorProvider(Color(0xFFD97706))
-            else -> ColorProvider(Color(0xFF15803D))
+            isOver -> ColorProvider(day = Color(0xFFDC2626), night = Color(0xFFF87171))
+            isNear -> ColorProvider(day = Color(0xFFD97706), night = Color(0xFFFBBF24))
+            else -> ColorProvider(day = Color(0xFF15803D), night = Color(0xFF4ADE80))
         }
 
         val syncedText = if (snapshot.lastSyncedEpochMs > 0L) {
