@@ -776,7 +776,7 @@ private fun FoodItemRow(
             Spacer(modifier = Modifier.height(4.dp))
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Surface(
                     color = badgeColor.copy(alpha = 0.14f),
@@ -786,7 +786,7 @@ private fun FoodItemRow(
                         text = if (item.isAggregatedMealSummary) {
                             "$shortLabel · Meal total"
                         } else {
-                            "$shortLabel (tap to change)"
+                            "$shortLabel · tap to override"
                         },
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
                         style = MaterialTheme.typography.labelSmall,
@@ -794,6 +794,46 @@ private fun FoodItemRow(
                         fontWeight = FontWeight.SemiBold
                     )
                 }
+
+                item.evaluation?.let { eval ->
+                    val confColor = when (eval.confidenceLevel) {
+                        com.pkusync.domain.ConfidenceLevel.HIGH -> ExchangeGreen
+                        com.pkusync.domain.ConfidenceLevel.MEDIUM -> ExchangeAmber
+                        com.pkusync.domain.ConfidenceLevel.LOW -> ExchangeRed
+                    }
+                    Surface(
+                        color = confColor.copy(alpha = 0.12f),
+                        shape = RoundedCornerShape(6.dp)
+                    ) {
+                        Text(
+                            text = eval.confidenceLevel.label,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = confColor
+                        )
+                    }
+                }
+            }
+
+            item.evaluation?.ruleExplanation?.takeIf { it.isNotBlank() }?.let { explanation ->
+                Spacer(modifier = Modifier.height(3.dp))
+                Text(
+                    text = explanation,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            item.evaluation?.warnings?.forEach { warning ->
+                Spacer(modifier = Modifier.height(3.dp))
+                Text(
+                    text = "⚠ $warning",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = ExchangeAmber,
+                    fontWeight = FontWeight.Medium
+                )
             }
         }
 

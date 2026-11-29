@@ -114,6 +114,37 @@ fun SettingsScreen(
                         )
                     }
 
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "BIMDG 0.5-Exchange Rounding",
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                            Text(
+                                text = "Official UK scale: ≤0.3g = 0, 0.4–0.7g = 0.5, 0.8–1.2g = 1.0",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Switch(
+                            checked = settings.useBimdgRounding,
+                            onCheckedChange = { checked ->
+                                onUpdateSettings { it.copy(useBimdgRounding = checked) }
+                            }
+                        )
+                    }
+
+                    Text(
+                        text = "NSPKU Ruleset: v${uiState.today.rulesetVersion.ifBlank { "2.0.0" }} (Amber weight tables, Green list, ACBS & GMP brands)",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
                     Button(
                         onClick = {
                             val newEx = exchangeLimitText.toDoubleOrNull() ?: settings.dailyExchangeLimit

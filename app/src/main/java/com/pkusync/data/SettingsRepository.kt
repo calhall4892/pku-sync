@@ -48,6 +48,7 @@ class SettingsRepository(private val context: Context) {
         val BREAKDOWN_MODE = stringPreferencesKey("breakdown_mode")
         val MFP_PUBLIC_USERNAME = stringPreferencesKey("mfp_public_username")
         val FILTER_MFP_ONLY = booleanPreferencesKey("filter_mfp_only")
+        val USE_BIMDG_ROUNDING = booleanPreferencesKey("use_bimdg_rounding")
         val MANUAL_ADJUSTMENTS = stringPreferencesKey("manual_adjustments_map")
         val FOOD_OVERRIDES = stringPreferencesKey("food_overrides_map")
 
@@ -79,7 +80,8 @@ class SettingsRepository(private val context: Context) {
                 BreakdownMode.entries.firstOrNull { it.name == name }
             } ?: BreakdownMode.PER_MEAL,
             mfpPublicUsername = prefs[Keys.MFP_PUBLIC_USERNAME] ?: "",
-            filterMfpPackageOnly = prefs[Keys.FILTER_MFP_ONLY] ?: false
+            filterMfpPackageOnly = prefs[Keys.FILTER_MFP_ONLY] ?: false,
+            useBimdgRounding = prefs[Keys.USE_BIMDG_ROUNDING] ?: false
         )
     }
 
@@ -128,6 +130,7 @@ class SettingsRepository(private val context: Context) {
             prefs[Keys.BREAKDOWN_MODE] = updated.breakdownMode.name
             prefs[Keys.MFP_PUBLIC_USERNAME] = updated.mfpPublicUsername.trim()
             prefs[Keys.FILTER_MFP_ONLY] = updated.filterMfpPackageOnly
+            prefs[Keys.USE_BIMDG_ROUNDING] = updated.useBimdgRounding
         }
     }
 

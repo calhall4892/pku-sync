@@ -44,7 +44,7 @@ class PkuCalculatorTest {
         )
 
         val summary = PkuCalculator.calculateDailySummary(
-            dateIso = "2026-11-26",
+            dateIso = "2026-11-29",
             rawItems = items,
             settings = settings
         )
@@ -85,7 +85,7 @@ class PkuCalculatorTest {
         )
 
         val summary = PkuCalculator.calculateDailySummary(
-            dateIso = "2026-11-26",
+            dateIso = "2026-11-29",
             rawItems = items,
             settings = UserSettings(dailyExchangeLimit = 10.0),
             primarySource = DataSourceType.MFP_PUBLIC_DIARY
@@ -118,7 +118,7 @@ class PkuCalculatorTest {
     }
 
     @Test
-    fun `supports NSPKU Free Food overrides and manual adjustment stepper`() {
+    fun `applies NSPKU Amber potato weight and Green apple rule plus manual adjustment without double counting gym protein`() {
         val items = listOf(
             FoodItemEntry(
                 id = "f1",
@@ -136,24 +136,20 @@ class PkuCalculatorTest {
             )
         )
 
-        val overrides = mapOf(
-            PkuCalculator.normalizeOverrideKey("Red Apple (Medium)") to FoodClassification.NSPKU_FREE
-        )
-
         val summary = PkuCalculator.calculateDailySummary(
-            dateIso = "2026-11-26",
+            dateIso = "2026-11-29",
             rawItems = items,
             settings = UserSettings(dailyExchangeLimit = 10.0),
-            manualAdjustmentExchanges = -1.0, // e.g. Amber potato adjustment
-            foodOverrides = overrides,
+            manualAdjustmentExchanges = -0.5,
             primarySource = DataSourceType.MFP_PUBLIC_DIARY
         )
 
-        assertEquals(3.2, summary.naturalProteinGrams, 0.001)
+        // Apple = Green (0 ex, 0.5g natural protein); Boiled Potatoes 160g = Amber 160/80 = 2.0 ex (3.2g natural protein)
+        assertEquals(3.7, summary.naturalProteinGrams, 0.001)
         assertEquals(0.5, summary.freeFoodProteinGrams, 0.001)
         assertEquals(3.7, summary.totalGymProteinGrams, 0.001)
-        assertEquals(2.2, summary.totalExchangesUsed, 0.001)
-        assertEquals(7.8, summary.exchangesRemaining, 0.001)
+        assertEquals(1.5, summary.totalExchangesUsed, 0.001) // 2.0 - 0.5 manual
+        assertEquals(8.5, summary.exchangesRemaining, 0.001)
     }
 
     @Test

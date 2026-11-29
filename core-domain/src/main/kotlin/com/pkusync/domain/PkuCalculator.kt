@@ -3,40 +3,19 @@ package com.pkusync.domain
 import kotlin.math.max
 
 /**
- * Pure Kotlin NHS / NSPKU exchange and gym protein calculation engine.
- * Designed with zero Android dependencies so it can become a shared
- * Kotlin Multiplatform (KMP) module for future iOS & Standalone apps.
+ * Pure Kotlin NHS / NSPKU exchange and gym protein calculation façade.
+ * Delegates per-item classification and weight-based Amber/Green/ACBS rules to [PkuExchangeCalculator].
+ * Zero Android dependencies — ready for Kotlin Multiplatform (KMP) iOS & Standalone expansion.
  */
 object PkuCalculator {
 
     /** Standard UK NHS / NSPKU definition: 1 exchange = 50mg Phenylalanine ≈ 1g natural protein. */
     const val MG_PHE_PER_EXCHANGE = 50.0
 
-    private val substituteKeywords = listOf(
-        "pku air",
-        "pkuair",
-        "pku sphere",
-        "pkusphere",
-        "pku cooler",
-        "pkucooler",
-        "pku express",
-        "pku gel",
-        "pku explore",
-        "pku squeeze",
-        "pku easy",
-        "lophlex",
-        "glytactin",
-        "phenex",
-        "phenyl-free",
-        "xp maxamum",
-        "protein substitute"
-    )
-
-    fun isLikelyPkuSubstitute(foodName: String): Boolean {
-        val normalized = foodName.trim().lowercase()
-        if (normalized.isEmpty()) return false
-        return substituteKeywords.any { keyword -> normalized.contains(keyword) }
-    }
+    fun isLikelyPkuSubstitute(
+        foodName: String,
+        engine: PkuExchangeCalculator = PkuExchangeCalculator.default
+    ): Boolean = engine.isLikelySubstitute(foodName)
 
     fun normalizeOverrideKey(foodName: String): String {
         return foodName.trim().lowercase().replace(Regex("\\s+"), " ")
@@ -55,9 +34,9 @@ object PkuCalculator {
     }
 
     /**
-     * NSPKU Ready Reckoner helper for future standalone / quick-check features:
+     * NSPKU Ready Reckoner helper:
      * Weight of food (g) for 1 exchange = 100 / proteinPer100g.
-     * Returns null if protein is < 0.5g per 100g (typically very low protein / check dietitian guidance).
+     * Returns null if protein is < 0.5g per 100g (exchange-free threshold).
      */
     fun gramsForOneExchange(proteinPer100g: Double): Double? {
         if (proteinPer100g < 0.5) return null
@@ -70,41 +49,36 @@ object PkuCalculator {
         settings: UserSettings,
         manualAdjustmentExchanges: Double = 0.0,
         foodOverrides: Map<String, FoodClassification> = emptyMap(),
-        primarySource: DataSourceType = DataSourceType.HEALTH_CONNECT
+        primarySource: DataSourceType = DataSourceType.HEALTH_CONNECT,
+        engine: PkuExchangeCalculator = PkuExchangeCalculator.default
     ): DailyNutritionSummary {
-        val gramsPerEx = settings.gramsPerExchange.takeIf { it > 0.0 } ?: 1.0
-
-        val classifiedItems = rawItems.map { item ->
+        val evaluatedItems = rawItems.map { item ->
             val overrideKey = normalizeOverrideKey(item.name)
-            val resolvedClassification = foodOverrides[overrideKey]
-                ?: when {
-                    item.classification == FoodClassification.NSPKU_FREE -> FoodClassification.NSPKU_FREE
-                    item.classification == FoodClassification.SUBSTITUTE -> FoodClassification.SUBSTITUTE
-                    item.mealSlot.isSubstituteSlot -> FoodClassification.SUBSTITUTE
-                    !item.isAggregatedMealSummary && isLikelyPkuSubstitute(item.name) -> FoodClassification.SUBSTITUTE
-                    else -> FoodClassification.NATURAL
-                }
+            val override = foodOverrides[overrideKey]
+            val result = engine.evaluateItem(
+                item = item,
+                settings = settings,
+                userOverride = override
+            )
             item.copy(
                 proteinGrams = item.proteinGrams.coerceAtLeast(0.0),
                 calories = item.calories.coerceAtLeast(0.0),
-                classification = resolvedClassification
+                classification = result.classification,
+                calculatedExchanges = result.exchanges,
+                evaluation = result
             )
         }
 
         val meals = MealSlot.orderedSlots.map { slot ->
-            val slotItems = classifiedItems.filter { it.mealSlot == slot }
-            val naturalProtein = slotItems
-                .filter { it.classification == FoodClassification.NATURAL }
-                .sumOf { it.proteinGrams }
-            val substituteProtein = slotItems
-                .filter { it.classification == FoodClassification.SUBSTITUTE }
-                .sumOf { it.proteinGrams }
+            val slotItems = evaluatedItems.filter { it.mealSlot == slot }
+            val naturalProtein = slotItems.sumOf { it.evaluation?.naturalProteinGrams ?: 0.0 }
+            val substituteProtein = slotItems.sumOf { it.evaluation?.substituteProteinGrams ?: 0.0 }
             val freeFoodProtein = slotItems
                 .filter { it.classification == FoodClassification.NSPKU_FREE }
                 .sumOf { it.proteinGrams }
-            val totalProtein = naturalProtein + substituteProtein + freeFoodProtein
+            val totalProtein = naturalProtein + substituteProtein
             val totalCalories = slotItems.sumOf { it.calories }
-            val slotExchanges = naturalProtein / gramsPerEx
+            val slotExchanges = slotItems.sumOf { it.exchanges }
 
             MealBreakdown(
                 mealSlot = slot,
@@ -121,17 +95,17 @@ object PkuCalculator {
         val naturalProteinTotal = meals.sumOf { it.naturalProteinGrams }
         val substituteProteinTotal = meals.sumOf { it.substituteProteinGrams }
         val freeFoodProteinTotal = meals.sumOf { it.freeFoodProteinGrams }
-        val totalGymProtein = naturalProteinTotal + substituteProteinTotal + freeFoodProteinTotal
+        val totalGymProtein = naturalProteinTotal + substituteProteinTotal
         val totalCalories = meals.sumOf { it.calories }
 
-        val naturalExchanges = naturalProteinTotal / gramsPerEx
+        val naturalExchanges = meals.sumOf { it.exchanges }
         val gmpResidualExchanges = calculateGmpResidualExchanges(settings)
         val totalExchangesUsed = max(
             0.0,
             naturalExchanges + gmpResidualExchanges + manualAdjustmentExchanges
         )
         val exchangesRemaining = settings.dailyExchangeLimit - totalExchangesUsed
-        val hasPerFoodDetail = classifiedItems.any { !it.isAggregatedMealSummary }
+        val hasPerFoodDetail = evaluatedItems.any { !it.isAggregatedMealSummary }
 
         return DailyNutritionSummary(
             dateIso = dateIso,
@@ -148,9 +122,10 @@ object PkuCalculator {
             dailyExchangeLimit = settings.dailyExchangeLimit,
             dailyGymProteinTarget = settings.dailyGymProteinTarget,
             meals = meals,
-            allFoodItems = classifiedItems,
+            allFoodItems = evaluatedItems,
             hasPerFoodDetail = hasPerFoodDetail,
-            primarySource = primarySource
+            primarySource = primarySource,
+            rulesetVersion = engine.ruleset.schemaVersion
         )
     }
 }

@@ -54,10 +54,12 @@ data class FoodItemEntry(
         FoodClassification.NATURAL
     },
     val source: DataSourceType = DataSourceType.HEALTH_CONNECT,
-    val isAggregatedMealSummary: Boolean = false
+    val isAggregatedMealSummary: Boolean = false,
+    val calculatedExchanges: Double? = null,
+    val evaluation: ItemExchangeResult? = null
 ) {
     val exchanges: Double
-        get() = if (classification == FoodClassification.NATURAL) {
+        get() = calculatedExchanges ?: evaluation?.exchanges ?: if (classification == FoodClassification.NATURAL) {
             proteinGrams.coerceAtLeast(0.0)
         } else {
             0.0
@@ -84,7 +86,8 @@ data class UserSettings(
     val customGmpPheMgPerServing: Double = 36.0,
     val breakdownMode: BreakdownMode = BreakdownMode.PER_MEAL,
     val mfpPublicUsername: String = "",
-    val filterMfpPackageOnly: Boolean = false
+    val filterMfpPackageOnly: Boolean = false,
+    val useBimdgRounding: Boolean = false
 ) {
     fun effectivePheMgPerGmpServing(): Double = when (gmpPreset) {
         GmpPreset.OFF -> 0.0
@@ -111,7 +114,8 @@ data class DailyNutritionSummary(
     val meals: List<MealBreakdown>,
     val allFoodItems: List<FoodItemEntry>,
     val hasPerFoodDetail: Boolean,
-    val primarySource: DataSourceType
+    val primarySource: DataSourceType,
+    val rulesetVersion: String = ""
 ) {
     val exchangeProgressFraction: Float
         get() = if (dailyExchangeLimit <= 0.0) 0f else (totalExchangesUsed / dailyExchangeLimit).toFloat()

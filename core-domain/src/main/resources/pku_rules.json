@@ -1,0 +1,656 @@
+{
+  "schema_version": "2.0.0",
+  "ruleset_source": "UK NHS / NSPKU Dietary Guides & BIMDG Dietitians Consensus Statements",
+  "last_updated": "2026-11-29",
+  "config": {
+    "mg_phe_per_exchange": 50.0,
+    "default_protein_per_exchange": 1.0,
+    "free_protein_per_100g_max": 0.5,
+    "plant_milk_free_protein_per_100ml_max": 0.1,
+    "sauce_free_protein_per_100g_max": 1.0,
+    "soy_sauce_free_protein_per_100ml_max": 1.5,
+    "bimdg_free_portion_max_grams": 0.3
+  },
+  "compound_dish_bypass_patterns": [
+    "\\bsoup\\b",
+    "\\bpie\\b",
+    "\\bpies\\b",
+    "\\bcurry\\b",
+    "\\bcurried\\b",
+    "\\bbake\\b",
+    "\\bsauce\\b",
+    "\\bcake\\b",
+    "\\bbread\\b",
+    "\\bloaf\\b",
+    "\\bmuffin\\b",
+    "\\bcrumble\\b",
+    "\\btart\\b",
+    "\\bflan\\b",
+    "\\bquiche\\b",
+    "\\bpizza\\b",
+    "\\bpasta\\b",
+    "\\brisotto\\b",
+    "\\bnoodles?\\b",
+    "\\bsandwich\\b",
+    "\\bwrap\\b",
+    "\\bburger\\b",
+    "\\bsausage\\b",
+    "\\bstew\\b",
+    "\\bcasserole\\b",
+    "\\bgratin\\b",
+    "\\bcrisps?\\b",
+    "\\bcrackers?\\b",
+    "\\bbiscuits?\\b",
+    "\\bcookies?\\b",
+    "\\bcheese\\b",
+    "\\bstilton\\b",
+    "\\bcheddar\\b",
+    "\\bparmesan\\b",
+    "\\bmozzarella\\b",
+    "\\bcreamy\\b",
+    "\\bcream\\b",
+    "\\bmayo\\b",
+    "\\bmayonnaise\\b",
+    "\\bpotato\\s+salad\\b",
+    "\\bbattered\\b",
+    "\\bcoated\\b",
+    "\\bbreaded\\b",
+    "\\bstuffed\\b",
+    "\\bhash\\s*browns?\\b",
+    "\\bwaffles?\\b",
+    "\\bcroquettes?\\b",
+    "\\bgnocchi\\b",
+    "\\brosti\\b",
+    "\\bsamosa\\b",
+    "\\bbhaji\\b",
+    "\\bpakora\\b",
+    "\\bdumplings?\\b",
+    "\\bpancakes?\\b",
+    "\\bpudding\\b",
+    "\\bmousse\\b",
+    "\\bice\\s+cream\\b",
+    "\\byogh?urt\\b",
+    "\\bmilkshake\\b",
+    "\\bchocolate\\b",
+    "\\bflapjack\\b",
+    "\\bgranola\\b",
+    "\\bcereal\\b",
+    "\\bporridge\\b",
+    "\\bpesto\\b",
+    "\\bhummus\\b",
+    "\\bhoumous\\b",
+    "\\bdahl\\b",
+    "\\bdal\\b",
+    "\\bchicken\\b",
+    "\\bbeef\\b",
+    "\\bpork\\b",
+    "\\blamb\\b",
+    "\\bbacon\\b",
+    "\\bham\\b",
+    "\\btuna\\b",
+    "\\bsalmon\\b",
+    "\\bfish\\b",
+    "\\bprawn\\b",
+    "\\bshrimp\\b",
+    "\\begg\\b",
+    "\\beggs\\b",
+    "\\btofu\\b",
+    "\\bquorn\\b"
+  ],
+  "high_risk_threshold_exclusions": [
+    "\\bgelatine?\\b",
+    "\\bmarshmallows?\\b",
+    "\\bharibo\\b",
+    "\\bmarmite\\b",
+    "\\bbovril\\b",
+    "\\byeast\\s+extract\\b",
+    "\\bstock\\s+cube\\b",
+    "\\bgoji\\b",
+    "\\bedamame\\b"
+  ],
+  "aspartame_warning_patterns": [
+    "\\baspartame\\b",
+    "\\be951\\b",
+    "\\bdiet\\s+(coke|cola|pepsi|lemonade|irn|fanta|sprite|7up)\\b",
+    "\\bpepsi\\s+max\\b",
+    "\\bcoke\\s+zero\\b",
+    "\\bcoca[-\\s]*cola\\s+zero\\b",
+    "\\bsugar[-\\s]*free\\s+(squash|jelly|cordial|gum|drink|cola|lemonade)\\b",
+    "\\bno\\s+added\\s+sugar\\s+(squash|cordial)\\b",
+    "\\bcanderel\\b"
+  ],
+  "category_threshold_patterns": {
+    "plant_milk": [
+      "\\boat\\s+milk\\b",
+      "\\balmond\\s+milk\\b",
+      "\\bcoconut\\s+milk\\b",
+      "\\brice\\s+milk\\b",
+      "\\bsoya?\\s+milk\\b",
+      "\\bplant\\s+milk\\b",
+      "\\bhemp\\s+milk\\b",
+      "\\bpea\\s+milk\\b",
+      "\\boatly\\b",
+      "\\balpro\\b.*\\b(drink|milk|barista|oat|almond|soya|coconut)\\b"
+    ],
+    "soy_sauce": [
+      "\\bsoya?\\s+sauce\\b",
+      "\\btamari\\b"
+    ],
+    "sauce_or_dressing": [
+      "\\b(pasta|bolognese|bolognaise|tomato|curry|balti|sweet\\s*&?\\s*and?\\s*sour|chow\\s+mein|stir[-\\s]*fry|chilli|chili|bbq|barbecue|brown|hp|worcester|teriyaki|hoisin|oyster|ketchup|marinara|passata)\\s+sauce\\b",
+      "\\b(dolmio|lloyd\\s+grossman|sharwood'?s?|uncle\\s+ben'?s?|ben'?s\\s+original|blue\\s+dragon|amoy)\\b",
+      "\\bmayonnaise\\b",
+      "\\bmayo\\b",
+      "\\bsalad\\s+cream\\b",
+      "\\bdressing\\b",
+      "\\bvinaigrette\\b",
+      "\\btomato\\s+ketchup\\b",
+      "\\bketchup\\b"
+    ]
+  },
+  "protein_substitutes": [
+    {
+      "id": "vitaflo_pku_sphere_20_liquid",
+      "brand": "Vitaflo",
+      "display_name": "Vitaflo PKU sphere 20 Liquid",
+      "pattern": "\\bpku\\s*sphere\\s*(20)?\\b.*\\b(liquid|bottle|rtd)\\b|\\bpku\\s*sphere\\s*liquid\\b",
+      "is_gmp": true,
+      "phe_mg_per_serving": 30.0
+    },
+    {
+      "id": "vitaflo_pku_sphere_next15",
+      "brand": "Vitaflo",
+      "display_name": "Vitaflo PKU sphere NEXT15",
+      "pattern": "\\bpku\\s*sphere\\s*next\\s*15\\b",
+      "is_gmp": true,
+      "phe_mg_per_serving": 23.0
+    },
+    {
+      "id": "vitaflo_pku_sphere_15",
+      "brand": "Vitaflo",
+      "display_name": "Vitaflo PKU sphere 15",
+      "pattern": "\\bpku\\s*sphere\\s*15\\b",
+      "is_gmp": true,
+      "phe_mg_per_serving": 28.0
+    },
+    {
+      "id": "vitaflo_pku_sphere_20",
+      "brand": "Vitaflo",
+      "display_name": "Vitaflo PKU sphere 20",
+      "pattern": "\\bpku\\s*sphere(\\s*20)?\\b",
+      "is_gmp": true,
+      "phe_mg_per_serving": 36.0
+    },
+    {
+      "id": "vitaflo_pku_air",
+      "brand": "Vitaflo",
+      "display_name": "Vitaflo PKU air",
+      "pattern": "\\bpku\\s*air(\\s*(15|20))?\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    },
+    {
+      "id": "vitaflo_pku_cooler",
+      "brand": "Vitaflo",
+      "display_name": "Vitaflo PKU cooler",
+      "pattern": "\\bpku\\s*cooler(\\s*(10|15|20))?\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    },
+    {
+      "id": "vitaflo_pku_express",
+      "brand": "Vitaflo",
+      "display_name": "Vitaflo PKU express",
+      "pattern": "\\bpku\\s*express(\\s*(15|20))?\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    },
+    {
+      "id": "vitaflo_pku_explore",
+      "brand": "Vitaflo",
+      "display_name": "Vitaflo PKU explore",
+      "pattern": "\\bpku\\s*explore(\\s*(5|10))?\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    },
+    {
+      "id": "vitaflo_pku_squeezie",
+      "brand": "Vitaflo",
+      "display_name": "Vitaflo PKU squeezie",
+      "pattern": "\\bpku\\s*squeezie?\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    },
+    {
+      "id": "vitaflo_pku_gel",
+      "brand": "Vitaflo",
+      "display_name": "Vitaflo PKU gel",
+      "pattern": "\\bpku\\s*gel\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    },
+    {
+      "id": "vitaflo_pku_start",
+      "brand": "Vitaflo",
+      "display_name": "Vitaflo PKU start",
+      "pattern": "\\bpku\\s*start\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    },
+    {
+      "id": "nutricia_gmpro_ultra",
+      "brand": "Nutricia",
+      "display_name": "Nutricia PKU GMPro Ultra",
+      "pattern": "\\b(pku\\s*)?gmpro\\s+ultra\\b",
+      "is_gmp": true,
+      "phe_mg_per_serving": 36.0
+    },
+    {
+      "id": "nutricia_gmpro",
+      "brand": "Nutricia",
+      "display_name": "Nutricia PKU GMPro",
+      "pattern": "\\b(pku\\s*)?gmpro\\b",
+      "is_gmp": true,
+      "phe_mg_per_serving": 18.0
+    },
+    {
+      "id": "nutricia_lophlex",
+      "brand": "Nutricia",
+      "display_name": "Nutricia PKU Lophlex",
+      "pattern": "\\blophlex\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    },
+    {
+      "id": "nutricia_anamix",
+      "brand": "Nutricia",
+      "display_name": "Nutricia PKU Anamix",
+      "pattern": "\\banamix\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    },
+    {
+      "id": "nutricia_easiphen",
+      "brand": "Nutricia",
+      "display_name": "Nutricia Easiphen",
+      "pattern": "\\beasiphen\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    },
+    {
+      "id": "nutricia_xp_maxamum",
+      "brand": "Nutricia",
+      "display_name": "Nutricia XP Maxamum",
+      "pattern": "\\bxp\\s*maxamum\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    },
+    {
+      "id": "nutricia_phlexy_10",
+      "brand": "Nutricia",
+      "display_name": "Nutricia Phlexy-10",
+      "pattern": "\\bphlexy[-\\s]*10\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    },
+    {
+      "id": "nutricia_first_spoon",
+      "brand": "Nutricia",
+      "display_name": "Nutricia PKU First Spoon",
+      "pattern": "\\bpku\\s*first\\s*spoon\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    },
+    {
+      "id": "cambrooke_glytactin_rtd15",
+      "brand": "Cambrooke",
+      "display_name": "Cambrooke Glytactin RTD 15",
+      "pattern": "\\bglytactin\\s*(rtd|bettermilk)\\s*15\\b",
+      "is_gmp": true,
+      "phe_mg_per_serving": 27.0
+    },
+    {
+      "id": "cambrooke_glytactin_build10",
+      "brand": "Cambrooke",
+      "display_name": "Cambrooke Glytactin BUILD 10",
+      "pattern": "\\bglytactin\\s*build\\s*10\\b",
+      "is_gmp": true,
+      "phe_mg_per_serving": 10.0
+    },
+    {
+      "id": "cambrooke_glytactin",
+      "brand": "Cambrooke",
+      "display_name": "Cambrooke Glytactin",
+      "pattern": "\\bglytactin\\b",
+      "is_gmp": true,
+      "phe_mg_per_serving": 25.0
+    },
+    {
+      "id": "galen_pku_easy",
+      "brand": "Galen",
+      "display_name": "Galen PKU Easy",
+      "pattern": "\\bpku\\s*easy\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    },
+    {
+      "id": "legacy_substitutes",
+      "brand": "Other Metabolic",
+      "display_name": "PKU Protein Substitute",
+      "pattern": "\\b(phenex|phenyl[-\\s]*free|periflex|pku\\s*trio|protein\\s+substitute)\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    }
+  ],
+  "prescribable_low_protein": [
+    {
+      "id": "loprofin",
+      "brand": "Loprofin (Nutricia)",
+      "pattern": "\\b(loprofin|sno[-\\s]*pro)\\b"
+    },
+    {
+      "id": "promin",
+      "brand": "Promin",
+      "pattern": "\\bpromin\\b"
+    },
+    {
+      "id": "fate",
+      "brand": "Fate (Vitaflo)",
+      "pattern": "\\bfate\\b.*\\b(low\\s*protein|lp|mix|cake|flour|biscuit|all[-\\s]*purpose)\\b|\\bfate\\s+special\\b"
+    },
+    {
+      "id": "mevalia",
+      "brand": "Mevalia (Dr. Schär)",
+      "pattern": "\\bmevalia\\b"
+    },
+    {
+      "id": "taranis",
+      "brand": "Taranis",
+      "pattern": "\\btaranis\\b"
+    },
+    {
+      "id": "juvela_lp",
+      "brand": "Juvela Low Protein",
+      "pattern": "\\bjuvela\\b.*\\b(low\\s*protein|lp)\\b|\\b(low\\s*protein|lp)\\b.*\\bjuvela\\b"
+    },
+    {
+      "id": "cambrooke_lp",
+      "brand": "Cambrooke Low Protein",
+      "pattern": "\\bcambrooke\\b(?!.*\\bglytactin\\b)"
+    },
+    {
+      "id": "generic_slpf",
+      "brand": "Special Low Protein Food",
+      "pattern": "\\blow[-\\s]*protein\\s+(pasta|spaghetti|penne|fusilli|bread|loaf|roll|flour|rice|mix|biscuits?|crackers?|milk|drink|burger|sausage)\\b"
+    }
+  ],
+  "amber_list_weights": [
+    {
+      "id": "instant_mash_dry",
+      "display_name": "Instant Mashed Potato (dry)",
+      "pattern": "\\binstant\\s+mash(ed)?\\b|\\bsmash\\s+instant\\b",
+      "grams_per_exchange": 10.0,
+      "category": "potato",
+      "allow_compound_match": false
+    },
+    {
+      "id": "canned_new_potatoes",
+      "display_name": "Canned New Potatoes",
+      "pattern": "\\b(canned|tinned)\\s+(new\\s+)?potato(es)?\\b",
+      "grams_per_exchange": 100.0,
+      "category": "potato",
+      "allow_compound_match": false
+    },
+    {
+      "id": "chips_french_fries",
+      "display_name": "Chips / French Fries",
+      "pattern": "\\b((oven|air[-\\s]*fryer|homemade|chip\\s*shop|chunky|skin[-\\s]*on|french)\\s+)?(chips|fries)\\b",
+      "exclude_pattern": "\\b(sweet\\s+potato|tortilla|corn|nachos?|banana|chocolate|apple|coated|battered|crisps?)\\b",
+      "grams_per_exchange": 45.0,
+      "category": "potato",
+      "allow_compound_match": false
+    },
+    {
+      "id": "roast_potato",
+      "display_name": "Roast Potato",
+      "pattern": "\\broast(ed)?\\s+potato(es)?\\b|\\bpotato(es)?\\s*,?\\s*roast(ed)?\\b",
+      "exclude_pattern": "\\bsweet\\s+potato\\b",
+      "grams_per_exchange": 55.0,
+      "category": "potato",
+      "allow_compound_match": false
+    },
+    {
+      "id": "boiled_mash_jacket_potato",
+      "display_name": "Potato (Boiled / Jacket / Mashed)",
+      "pattern": "\\b(boiled|steamed|jacket|baked|mash(ed)?|new|baby|white|maris\\s+piper|king\\s+edward|jersey\\s+royal)?\\s*potato(es)?\\b",
+      "exclude_pattern": "\\b(sweet\\s+potato|roast(ed)?|chips|fries|crisps?|waffles?|hash\\s*browns?|croquettes?|gnocchi|salad|instant|canned|tinned|powder|flour|starch|dauphinoise|gratin|baked\\s+beans)\\b",
+      "grams_per_exchange": 80.0,
+      "category": "potato",
+      "allow_compound_match": false
+    },
+    {
+      "id": "yam",
+      "display_name": "Yam",
+      "pattern": "\\byams?\\b",
+      "exclude_pattern": "\\bsweet\\s+potato\\b",
+      "grams_per_exchange": 60.0,
+      "category": "potato",
+      "allow_compound_match": false
+    },
+    {
+      "id": "baked_beans",
+      "display_name": "Baked Beans",
+      "pattern": "\\bbaked\\s+beans\\b",
+      "exclude_pattern": "\\b(sausage|pork|cheese|toast|potato(es)?)\\b",
+      "grams_per_exchange": 20.0,
+      "category": "vegetable",
+      "allow_compound_match": true
+    },
+    {
+      "id": "broad_beans",
+      "display_name": "Broad Beans",
+      "pattern": "\\bbroad\\s+beans?\\b|\\bfava\\s+beans?\\b",
+      "grams_per_exchange": 20.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "sugar_snap_peas",
+      "display_name": "Sugar Snap Peas",
+      "pattern": "\\bsugar\\s*snap\\s*peas?\\b",
+      "grams_per_exchange": 60.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "mange_tout",
+      "display_name": "Mange Tout",
+      "pattern": "\\bmange\\s*tout\\b|\\bsnow\\s+peas?\\b",
+      "grams_per_exchange": 60.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "peas",
+      "display_name": "Peas (Garden / Frozen / Mushy / Petit Pois)",
+      "pattern": "\\b((garden|frozen|tinned|mushy|green)\\s+)?peas\\b|\\bpetit\\s+pois\\b",
+      "exclude_pattern": "\\b(sugar\\s*snap|snow\\s+pea|chickpea|chick\\s+pea|split\\s+pea|black[-\\s]*eyed|pigeon\\s+pea|pea\\s+protein|pea\\s+milk|wasabi)\\b",
+      "grams_per_exchange": 25.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "spinach",
+      "display_name": "Spinach (Boiled / Baby)",
+      "pattern": "\\b(baby\\s+|boiled\\s+|fresh\\s+|frozen\\s+|wilted\\s+)?spinach\\b",
+      "grams_per_exchange": 25.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "frozen_mixed_veg",
+      "display_name": "Frozen Mixed Vegetables",
+      "pattern": "\\b(frozen\\s+)?mixed\\s+(veg|vegetables)\\b",
+      "grams_per_exchange": 30.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "vine_leaves",
+      "display_name": "Vine Leaves",
+      "pattern": "\\bvine\\s+leaves\\b",
+      "grams_per_exchange": 30.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "corn_on_the_cob",
+      "display_name": "Corn on the Cob",
+      "pattern": "\\bcorn\\s+on\\s+(the\\s+)?cob\\b",
+      "grams_per_exchange": 55.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "sweetcorn",
+      "display_name": "Sweetcorn Kernels",
+      "pattern": "\\bsweet\\s*corn\\b",
+      "exclude_pattern": "\\b(baby\\s+corn|corn\\s+on\\s+(the\\s+)?cob|fritter|chowder|relish)\\b",
+      "grams_per_exchange": 35.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "kale",
+      "display_name": "Kale / Cavolo Nero",
+      "pattern": "\\b(curly\\s+|baby\\s+)?kale\\b|\\bcavolo\\s+nero\\b",
+      "grams_per_exchange": 35.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "spring_greens",
+      "display_name": "Spring Greens",
+      "pattern": "\\bspring\\s+greens\\b",
+      "grams_per_exchange": 35.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "sun_dried_tomatoes",
+      "display_name": "Sun-Dried Tomatoes",
+      "pattern": "\\bsun[-\\s]*dried\\s+tomato(es)?\\b",
+      "grams_per_exchange": 50.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "broccoli",
+      "display_name": "Broccoli (Standard / Tenderstem / Purple Sprouting)",
+      "pattern": "\\b((tenderstem|purple\\s+sprouting)\\s+)?broccoli\\b|\\b(tenderstem|broccolini)\\b",
+      "grams_per_exchange": 60.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "cauliflower",
+      "display_name": "Cauliflower",
+      "pattern": "\\bcauliflower\\b",
+      "exclude_pattern": "\\b(cheese|rice\\s+with|pizza\\s+base)\\b",
+      "grams_per_exchange": 60.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "brussels_sprouts",
+      "display_name": "Brussels Sprouts",
+      "pattern": "\\bbrussels?\\s+sprouts?\\b",
+      "grams_per_exchange": 60.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "asparagus",
+      "display_name": "Asparagus",
+      "pattern": "\\basparagus\\b",
+      "grams_per_exchange": 60.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "beansprouts",
+      "display_name": "Beansprouts",
+      "pattern": "\\bbean\\s*sprouts?\\b",
+      "grams_per_exchange": 60.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "bamboo_shoots",
+      "display_name": "Bamboo Shoots",
+      "pattern": "\\bbamboo\\s+shoots?\\b",
+      "grams_per_exchange": 60.0,
+      "category": "vegetable",
+      "allow_compound_match": false
+    },
+    {
+      "id": "passion_fruit",
+      "display_name": "Passion Fruit",
+      "pattern": "\\bpassion\\s*fruit\\b",
+      "grams_per_exchange": 40.0,
+      "category": "fruit",
+      "allow_compound_match": false
+    },
+    {
+      "id": "figs",
+      "display_name": "Figs",
+      "pattern": "\\bfigs?\\b",
+      "exclude_pattern": "\\b(roll|biscuit|bar|jam)\\b",
+      "grams_per_exchange": 60.0,
+      "category": "fruit",
+      "allow_compound_match": false
+    }
+  ],
+  "green_list_free_foods": [
+    {
+      "id": "sweet_potato_plain",
+      "display_name": "Sweet Potato (Plain)",
+      "pattern": "\\bsweet\\s+potato(es)?\\b",
+      "exclude_pattern": "\\b(fries|chips|wedges|coated|battered|crisps?|hash|mash\\s+with\\s+milk)\\b",
+      "category": "vegetable"
+    },
+    {
+      "id": "green_fruits",
+      "display_name": "NSPKU Green List Fruit",
+      "pattern": "\\b(apples?|apricots?|avocados?|bananas?|banana\\s+chips|blackberries|blackberry|blueberries|blueberry|cherries|cherry|clementines?|dates?|grapefruits?|grapes?|jackfruit|kiwis?|lemons?|limes?|mandarins?|mangos?|mangoes|melons?|watermelon|cantaloupe|honeydew|nectarines?|oranges?|peaches?|pears?|pineapples?|plantains?|plums?|raspberries|raspberry|strawberries|strawberry|tangerines?|satsumas?|raisins?|sultanas?|currants?)\\b",
+      "exclude_pattern": "\\b(goji|figs?|passion\\s*fruit|pie|cake|crumble|tart|muffin|bread|loaf|bar|flapjack|yogh?urt|milkshake|smoothie|chocolate|cheese|cereal|oats|porridge|granola|jam\\s+doughnut|juice\\s+drink\\s+with\\s+milk)\\b",
+      "category": "fruit"
+    },
+    {
+      "id": "green_vegetables",
+      "display_name": "NSPKU Green List Vegetable",
+      "pattern": "\\b(artichokes?|aubergines?|eggplants?|baby\\s+corn|green\\s+beans?|french\\s+beans?|runner\\s+beans?|dwarf\\s+beans?|beetroots?|beets?|cabbages?|carrots?|cassava|yucca|celery|chestnuts?|courgettes?|zucchinis?|cucumbers?|fennel|garlic|leeks?|lettuce|iceberg|romaine|little\\s+gem|mushrooms?|okra|onions?|spring\\s+onions?|shallots?|pak\\s+choi|bok\\s+choy|parsnips?|bell\\s+peppers?|red\\s+peppers?|green\\s+peppers?|yellow\\s+peppers?|peppers?|chill?i\\s+peppers?|pumpkin|butternut\\s+squash|squash|radishes?|swede|turnips?|tomatoes?|tomato|cherry\\s+tomatoes?|plum\\s+tomatoes?|chopped\\s+tomatoes?|passata|tomato\\s+pur[eé]e|water\\s+chestnuts?|watercress|rocket|arugula|mixed\\s+salad\\s+leaves|salad\\s+leaves)\\b",
+      "exclude_pattern": "\\b(sun[-\\s]*dried|peppercorn\\s+sauce|stuffed\\s+peppers?|broad\\s+bean|baked\\s+bean|kidney\\s+bean|black\\s+bean|butter\\s+bean|pinto\\s+bean|soya?\\s+bean|edamame|bean\\s*sprout|roasted\\s+chestnut\\s+stuffing)\\b",
+      "category": "vegetable"
+    },
+    {
+      "id": "free_fats_sugars_condiments_drinks",
+      "display_name": "Exchange-Free Fat / Sugar / Condiment / Drink",
+      "pattern": "\\b(olive\\s+oil|vegetable\\s+oil|sunflower\\s+oil|rapeseed\\s+oil|coconut\\s+oil|butter|flora|lurpak|margarine|stork|white\\s+sugar|brown\\s+sugar|caster\\s+sugar|icing\\s+sugar|honey|golden\\s+syrup|maple\\s+syrup|jam|marmalade|mint\\s+sauce|mint\\s+jelly|vinegar|balsamic|salt|black\\s+pepper|herbs?|spices?|basil|oregano|thyme|rosemary|parsley|coriander|cilantro|paprika|turmeric|cumin|cinnamon|ginger|black\\s+coffee|black\\s+tea|green\\s+tea|herbal\\s+tea|espresso|americano|water|sparkling\\s+water|tonic\\s+water|lemonade)\\b",
+      "exclude_pattern": "\\b(peanut\\s+butter|almond\\s+butter|cashew\\s+butter|nut\\s+butter|butter\\s+chicken|butter\\s+beans?|latte|cappuccino|flat\\s+white|mocha|milk|cream|shortbread|buttercream|honey\\s+roast\\s+ham|jam\\s+tart|jam\\s+doughnut)\\b",
+      "category": "condiment_or_drink"
+    }
+  ],
+  "inferred_portion_grams": {
+    "potato": { "small": 120.0, "medium": 175.0, "large": 240.0, "default": 175.0 },
+    "jacket potato": { "small": 150.0, "medium": 220.0, "large": 300.0, "default": 220.0 },
+    "broccoli": { "small": 60.0, "medium": 80.0, "large": 120.0, "default": 80.0 },
+    "cauliflower": { "small": 60.0, "medium": 80.0, "large": 120.0, "default": 80.0 },
+    "banana": { "small": 90.0, "medium": 118.0, "large": 140.0, "default": 118.0 },
+    "apple": { "small": 110.0, "medium": 150.0, "large": 200.0, "default": 150.0 },
+    "carrot": { "small": 50.0, "medium": 75.0, "large": 100.0, "default": 75.0 },
+    "fig": { "small": 40.0, "medium": 55.0, "large": 70.0, "default": 55.0 },
+    "passion fruit": { "small": 18.0, "medium": 25.0, "large": 35.0, "default": 25.0 },
+    "corn on the cob": { "small": 100.0, "medium": 150.0, "large": 200.0, "default": 150.0 }
+  }
+}
