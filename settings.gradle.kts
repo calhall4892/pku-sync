@@ -20,6 +20,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PKU-Sync"
+rootProject.name = "ExchangePKU"
 include(":core-domain")
 include(":app")

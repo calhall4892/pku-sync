@@ -1,6 +1,6 @@
 {
-  "schema_version": "2.0.0",
-  "ruleset_source": "UK NHS / NSPKU Dietary Guides & BIMDG Dietitians Consensus Statements",
+  "schema_version": "2.1.0",
+  "ruleset_source": "UK NHSBSA Drug Tariff Part XV (ACBS), NSPKU Dietary Guides & BIMDG Consensus",
   "last_updated": "2026-11-29",
   "config": {
     "mg_phe_per_exchange": 50.0,
@@ -326,6 +326,14 @@
       "phe_mg_per_serving": 25.0
     },
     {
+      "id": "cambrooke_camino_pro",
+      "brand": "Cambrooke",
+      "display_name": "Cambrooke Camino Pro",
+      "pattern": "\\bcamino\\s*pro\\b",
+      "is_gmp": false,
+      "phe_mg_per_serving": 0.0
+    },
+    {
       "id": "galen_pku_easy",
       "brand": "Galen",
       "display_name": "Galen PKU Easy",
@@ -342,6 +350,44 @@
       "phe_mg_per_serving": 0.0
     }
   ],
+  "prescribable_acbs_exceptions": [
+    {
+      "id": "promin_burger_mix",
+      "brand": "Promin (Firstplay)",
+      "display_name": "Promin Burger Mix (62g sachet = 1 ex)",
+      "pattern": "\\bpromin\\b.*\\bburger\\s*mix\\b|\\blow\\s*protein\\s+burger\\s*mix\\b",
+      "grams_per_exchange": 62.0,
+      "default_exchanges_per_sachet": 1.0,
+      "note": "NSPKU Prescribable Foods PDF: 1 sachet (62g dry) = 1.0 exchange"
+    },
+    {
+      "id": "promin_sausage_mix",
+      "brand": "Promin (Firstplay)",
+      "display_name": "Promin Sausage Mix (30g sachet = 0.5 ex)",
+      "pattern": "\\bpromin\\b.*\\bsausage\\s*mix\\b|\\blow\\s*protein\\s+sausage\\s*mix\\b",
+      "grams_per_exchange": 60.0,
+      "default_exchanges_per_sachet": 0.5,
+      "note": "NSPKU Prescribable Foods PDF: 1 sachet (30g dry) = 0.5 exchange (verify latest box label)"
+    },
+    {
+      "id": "promin_potato_cake_mix",
+      "brand": "Promin (Firstplay)",
+      "display_name": "Promin Potato Cake Mix (50g dry = 1 ex)",
+      "pattern": "\\bpromin\\b.*\\bpotato\\s*cake\\s*mix\\b",
+      "grams_per_exchange": 50.0,
+      "default_exchanges_per_sachet": 1.0,
+      "note": "NSPKU Prescribable Foods PDF: 50g dry mix = 1.0 exchange"
+    },
+    {
+      "id": "taranis_fish_substitute",
+      "brand": "Taranis",
+      "display_name": "Taranis Fish Substitute (30g = 0.5 ex)",
+      "pattern": "\\btaranis\\b.*\\bfish\\b",
+      "grams_per_exchange": 60.0,
+      "default_exchanges_per_sachet": 0.5,
+      "note": "NSPKU Prescribable Foods PDF: 30g portion = 0.5 exchange"
+    }
+  ],
   "prescribable_low_protein": [
     {
       "id": "loprofin",
@@ -350,13 +396,13 @@
     },
     {
       "id": "promin",
-      "brand": "Promin",
+      "brand": "Promin (Firstplay)",
       "pattern": "\\bpromin\\b"
     },
     {
-      "id": "fate",
-      "brand": "Fate (Vitaflo)",
-      "pattern": "\\bfate\\b.*\\b(low\\s*protein|lp|mix|cake|flour|biscuit|all[-\\s]*purpose)\\b|\\bfate\\s+special\\b"
+      "id": "vitaflo_slpf",
+      "brand": "Vitaflo (Fate / Vitabite / Choices)",
+      "pattern": "\\b(vitabite|vita[-\\s]*bite|vitaflo\\s+choices)\\b|\\bfate\\b.*\\b(low\\s*protein|lp|mix|cake|flour|biscuit|all[-\\s]*purpose)\\b|\\bfate\\s+special\\b"
     },
     {
       "id": "mevalia",
@@ -374,9 +420,19 @@
       "pattern": "\\bjuvela\\b.*\\b(low\\s*protein|lp)\\b|\\b(low\\s*protein|lp)\\b.*\\bjuvela\\b"
     },
     {
+      "id": "metax",
+      "brand": "MetaX (YoguMaxx)",
+      "pattern": "\\b(metax|yogumaxx)\\b"
+    },
+    {
       "id": "cambrooke_lp",
       "brand": "Cambrooke Low Protein",
-      "pattern": "\\bcambrooke\\b(?!.*\\bglytactin\\b)"
+      "pattern": "\\bcambrooke\\b(?!.*\\b(glytactin|camino\\s*pro)\\b)"
+    },
+    {
+      "id": "legacy_acbs",
+      "brand": "Aproten / Aminex / Ener-G",
+      "pattern": "\\b(aproten|aminex|ener[-\\s]*g\\s+low\\s*protein)\\b"
     },
     {
       "id": "generic_slpf",

@@ -1,14 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Read nutrition records synced from MyFitnessPal into Health Connect -->
-    <uses-permission android:name="android.permission.health.READ_NUTRITION" />
+    <!-- Optional camera permission for M2 Barcode Scanner & Nutrition Label OCR -->
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <uses-permission android:name="android.permission.CAMERA" />
 
-    <!-- Android 15+ background read permission so the Home Screen Widget updates automatically -->
-    <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND" />
+    <!-- Notifications for M3 Protein Substitute dosing reminders -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- Optional: used only when the user configures a public MyFitnessPal username for Per-Food mode -->
+    <!-- Network for M2 Open Food Facts UK barcode API & M5 OTA UK PKU catalog updates -->
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Optional 2-Way Android Health Connect sync -->
+    <uses-permission android:name="android.permission.health.READ_NUTRITION" />
+    <uses-permission android:name="android.permission.health.WRITE_NUTRITION" />
+    <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND" />
 
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
@@ -20,12 +26,12 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.PkuSync">
+        android:theme="@style/Theme.ExchangePku">
 
         <activity
             android:name=".ui.MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.PkuSync">
+            android:theme="@style/Theme.ExchangePku">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -48,6 +54,16 @@
                 <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
             </intent-filter>
         </activity-alias>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
         <receiver
             android:name=".widget.PkuGlanceWidgetReceiver"

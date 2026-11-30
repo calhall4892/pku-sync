@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">PKU Sync</string>
-    <string name="widget_name">PKU Exchanges &amp; Gym Protein</string>
-    <string name="widget_description">Track NHS PKU exchanges and total gym protein synced from MyFitnessPal via Health Connect.</string>
+    <string name="app_name">ExchangePKU</string>
+    <string name="widget_name">ExchangePKU Daily Tracker</string>
+    <string name="widget_description">Track UK NHS PKU exchanges and total protein (natural + substitutes) directly on your home screen.</string>
 </resources>
