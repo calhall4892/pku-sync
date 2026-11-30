@@ -129,11 +129,16 @@ class DiaryRepository(
         carbsPer100g: Double,
         fatPer100g: Double,
         servingGrams: Double,
-        settings: UserSettings
+        settings: UserSettings,
+        barcode: String? = null,
+        hasAspartame: Boolean = false,
+        hasGelatine: Boolean = false
     ): DiaryEntryEntity {
         val now = System.currentTimeMillis()
+        val cleanBarcode = barcode?.trim()?.filter { it.isDigit() }?.takeIf { it.length >= 6 }
         val product = FoodProductEntity(
-            id = "custom_${UUID.randomUUID()}",
+            id = if (cleanBarcode != null) "custom_bc_$cleanBarcode" else "custom_${UUID.randomUUID()}",
+            barcode = cleanBarcode,
             name = name.trim(),
             brand = brand.trim(),
             source = "USER_CUSTOM",
@@ -145,7 +150,9 @@ class DiaryRepository(
             kcalPer100g = kcalPer100g.coerceAtLeast(0.0),
             carbsPer100g = carbsPer100g.coerceAtLeast(0.0),
             fatPer100g = fatPer100g.coerceAtLeast(0.0),
-            searchKeywords = "$brand $name custom".lowercase(),
+            hasAspartame = hasAspartame,
+            hasGelatine = hasGelatine,
+            searchKeywords = "$brand $name ${cleanBarcode.orEmpty()} custom".lowercase(),
             lastUsedEpochMs = now,
             updatedAtEpochMs = now
         )

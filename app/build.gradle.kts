@@ -14,8 +14,8 @@ android {
         applicationId = "uk.pku.exchangepku"
         minSdk = 28
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0.0-m1"
+        versionCode = 3
+        versionName = "2.0.0-m2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

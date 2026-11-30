@@ -9,22 +9,27 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import uk.pku.exchangepku.data.BarcodeLookupResult
 import uk.pku.exchangepku.data.DiaryRepository
+import uk.pku.exchangepku.data.FoodLookupRepository
 import uk.pku.exchangepku.data.HealthConnectAvailability
 import uk.pku.exchangepku.data.HealthConnectRepository
 import uk.pku.exchangepku.data.SettingsRepository
 import uk.pku.exchangepku.data.local.CatalogSeeder
 import uk.pku.exchangepku.data.local.ExchangePkuDatabase
 import uk.pku.exchangepku.data.local.FoodProductEntity
+import uk.pku.exchangepku.data.remote.OpenFoodFactsProvider
 import uk.pku.exchangepku.domain.BreakdownMode
 import uk.pku.exchangepku.domain.CatalogCategory
 import uk.pku.exchangepku.domain.DailyNutritionSummary
 import uk.pku.exchangepku.domain.FoodClassification
 import uk.pku.exchangepku.domain.FoodItemEntry
 import uk.pku.exchangepku.domain.MealSlot
+import uk.pku.exchangepku.domain.ParsedNutritionLabel
 import uk.pku.exchangepku.domain.PkuCalculator
 import uk.pku.exchangepku.domain.PkuExchangeCalculator
 import uk.pku.exchangepku.domain.UserSettings
+import uk.pku.exchangepku.ui.scanner.ScannerMode
 import uk.pku.exchangepku.widget.PkuGlanceWidget
 import java.time.LocalDate
 
@@ -33,6 +38,16 @@ enum class AppTab(val label: String) {
     HISTORY("7-Day"),
     SETTINGS("Settings")
 }
+
+data class CustomFoodPrefill(
+    val barcode: String? = null,
+    val proteinPer100g: Double? = null,
+    val kcalPer100g: Double? = null,
+    val carbsPer100g: Double? = null,
+    val fatPer100g: Double? = null,
+    val hasAspartame: Boolean = false,
+    val hasGelatine: Boolean = false
+)
 
 data class ExchangePkuUiState(
     val selectedTab: AppTab = AppTab.DIARY,
@@ -49,6 +64,16 @@ data class ExchangePkuUiState(
     val searchQuery: String = "",
     val searchCategoryFilter: CatalogCategory? = null,
     val searchResults: List<FoodProductEntity> = emptyList(),
+    val isSearchingOnline: Boolean = false,
+    val onlineSearchResults: List<FoodProductEntity> = emptyList(),
+    val onlineSearchNotice: String? = null,
+    val preselectedProduct: FoodProductEntity? = null,
+    val customFoodPrefill: CustomFoodPrefill? = null,
+    val isScannerOpen: Boolean = false,
+    val scannerInitialMode: ScannerMode = ScannerMode.BARCODE,
+    val isLookingUpBarcode: Boolean = false,
+    val scannerStatusMessage: String? = null,
+    val pendingUnfoundBarcode: String? = null,
     val healthConnectAvailability: HealthConnectAvailability = HealthConnectAvailability.AVAILABLE,
     val hasHealthConnectWritePermission: Boolean = false,
     val hasHealthConnectReadPermission: Boolean = false
@@ -59,6 +84,10 @@ class ExchangePkuViewModel(application: Application) : AndroidViewModel(applicat
     private val database = ExchangePkuDatabase.getInstance(application)
     val engine: PkuExchangeCalculator = PkuExchangeCalculator.default
     private val diaryRepository = DiaryRepository(database, engine)
+    private val foodLookupRepository = FoodLookupRepository(
+        database = database,
+        remoteProviders = listOf(OpenFoodFactsProvider(engine))
+    )
     private val settingsRepository = SettingsRepository(application)
     val healthConnectRepository = HealthConnectRepository(application)
 
@@ -89,18 +118,126 @@ class ExchangePkuViewModel(application: Application) : AndroidViewModel(applicat
             it.copy(
                 isFoodSearchOpen = true,
                 searchQuery = "",
-                searchCategoryFilter = initialCategory
+                searchCategoryFilter = initialCategory,
+                onlineSearchResults = emptyList(),
+                onlineSearchNotice = null,
+                preselectedProduct = null,
+                customFoodPrefill = null
             )
         }
         runSearch("", initialCategory)
     }
 
     fun closeFoodSearch() {
-        _uiState.update { it.copy(isFoodSearchOpen = false) }
+        _uiState.update {
+            it.copy(
+                isFoodSearchOpen = false,
+                preselectedProduct = null,
+                customFoodPrefill = null
+            )
+        }
+    }
+
+    fun openScanner(mode: ScannerMode = ScannerMode.BARCODE) {
+        _uiState.update {
+            it.copy(
+                isScannerOpen = true,
+                isFoodSearchOpen = false,
+                scannerInitialMode = mode,
+                isLookingUpBarcode = false,
+                scannerStatusMessage = null,
+                pendingUnfoundBarcode = null
+            )
+        }
+    }
+
+    fun closeScanner() {
+        _uiState.update {
+            it.copy(
+                isScannerOpen = false,
+                isLookingUpBarcode = false,
+                scannerStatusMessage = null,
+                pendingUnfoundBarcode = null
+            )
+        }
+    }
+
+    fun onBarcodeDetected(barcode: String) {
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    isLookingUpBarcode = true,
+                    scannerStatusMessage = null,
+                    pendingUnfoundBarcode = null
+                )
+            }
+            when (val result = foodLookupRepository.lookupBarcode(barcode)) {
+                is BarcodeLookupResult.Found -> {
+                    val count = database.foodProductDao().countActive()
+                    _uiState.update {
+                        it.copy(
+                            isLookingUpBarcode = false,
+                            isScannerOpen = false,
+                            isFoodSearchOpen = true,
+                            preselectedProduct = result.product,
+                            customFoodPrefill = null,
+                            catalogCount = count
+                        )
+                    }
+                }
+
+                is BarcodeLookupResult.NotFound -> {
+                    _uiState.update {
+                        it.copy(
+                            isLookingUpBarcode = false,
+                            pendingUnfoundBarcode = result.barcode,
+                            scannerStatusMessage = "Barcode ${result.barcode} wasn't found on Open Food Facts UK. Tap 'Scan Nutrition Label (OCR)' or enter manually to save it offline."
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    fun onOcrLabelParsed(parsed: ParsedNutritionLabel, barcode: String?) {
+        _uiState.update {
+            it.copy(
+                isScannerOpen = false,
+                isFoodSearchOpen = true,
+                preselectedProduct = null,
+                customFoodPrefill = CustomFoodPrefill(
+                    barcode = barcode,
+                    proteinPer100g = parsed.proteinPer100g,
+                    kcalPer100g = parsed.kcalPer100g,
+                    carbsPer100g = parsed.carbsPer100g,
+                    fatPer100g = parsed.fatPer100g,
+                    hasAspartame = parsed.containsAspartame,
+                    hasGelatine = parsed.containsGelatine
+                )
+            )
+        }
+    }
+
+    fun openManualEntryForBarcode(barcode: String?) {
+        _uiState.update {
+            it.copy(
+                isScannerOpen = false,
+                isFoodSearchOpen = true,
+                preselectedProduct = null,
+                customFoodPrefill = CustomFoodPrefill(barcode = barcode)
+            )
+        }
     }
 
     fun updateSearch(query: String, category: CatalogCategory?) {
-        _uiState.update { it.copy(searchQuery = query, searchCategoryFilter = category) }
+        _uiState.update {
+            it.copy(
+                searchQuery = query,
+                searchCategoryFilter = category,
+                onlineSearchResults = emptyList(),
+                onlineSearchNotice = null
+            )
+        }
         runSearch(query, category)
     }
 
@@ -111,8 +248,30 @@ class ExchangePkuViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
+    fun searchOpenFoodFactsOnline() {
+        val query = _uiState.value.searchQuery.trim()
+        if (query.length < 2) return
+        viewModelScope.launch {
+            _uiState.update { it.copy(isSearchingOnline = true, onlineSearchNotice = null) }
+            val results = foodLookupRepository.searchOnline(query, limit = 20)
+            _uiState.update {
+                it.copy(
+                    isSearchingOnline = false,
+                    onlineSearchResults = results,
+                    onlineSearchNotice = if (results.isEmpty()) {
+                        "No UK Open Food Facts matches found for \"$query\"."
+                    } else {
+                        "Showing ${results.size} Open Food Facts UK matches (tap any item to verify label & log)"
+                    }
+                )
+            }
+        }
+    }
+
     fun logCatalogFood(product: FoodProductEntity, servingQuantity: Double, mealSlot: MealSlot) {
         viewModelScope.launch {
+            // Ensure online Open Food Facts hits are cached permanently in Room Tier 1
+            foodLookupRepository.cacheProduct(product)
             val settings = settingsRepository.getSettings()
             diaryRepository.logCatalogProduct(
                 dateIso = LocalDate.now().toString(),
@@ -121,7 +280,15 @@ class ExchangePkuViewModel(application: Application) : AndroidViewModel(applicat
                 servingQuantity = servingQuantity,
                 settings = settings
             )
-            _uiState.update { it.copy(isFoodSearchOpen = false) }
+            val count = database.foodProductDao().countActive()
+            _uiState.update {
+                it.copy(
+                    isFoodSearchOpen = false,
+                    preselectedProduct = null,
+                    customFoodPrefill = null,
+                    catalogCount = count
+                )
+            }
             refreshAll()
         }
     }
@@ -134,7 +301,10 @@ class ExchangePkuViewModel(application: Application) : AndroidViewModel(applicat
         carbsPer100g: Double,
         fatPer100g: Double,
         servingGrams: Double,
-        mealSlot: MealSlot
+        mealSlot: MealSlot,
+        barcode: String? = null,
+        hasAspartame: Boolean = false,
+        hasGelatine: Boolean = false
     ) {
         viewModelScope.launch {
             val settings = settingsRepository.getSettings()
@@ -148,10 +318,20 @@ class ExchangePkuViewModel(application: Application) : AndroidViewModel(applicat
                 carbsPer100g = carbsPer100g,
                 fatPer100g = fatPer100g,
                 servingGrams = servingGrams,
-                settings = settings
+                settings = settings,
+                barcode = barcode,
+                hasAspartame = hasAspartame,
+                hasGelatine = hasGelatine
             )
             val count = database.foodProductDao().countActive()
-            _uiState.update { it.copy(isFoodSearchOpen = false, catalogCount = count) }
+            _uiState.update {
+                it.copy(
+                    isFoodSearchOpen = false,
+                    preselectedProduct = null,
+                    customFoodPrefill = null,
+                    catalogCount = count
+                )
+            }
             refreshAll()
         }
     }

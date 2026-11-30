@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.AssistChip
@@ -71,6 +72,7 @@ import kotlin.math.abs
 fun DiaryScreen(
     uiState: ExchangePkuUiState,
     onOpenSearch: (CatalogCategory?) -> Unit,
+    onOpenScanner: () -> Unit,
     onAdjustManualExchanges: (Double) -> Unit,
     onSelectBreakdownMode: (BreakdownMode) -> Unit,
     onCycleFoodClassification: (FoodItemEntry) -> Unit,
@@ -104,14 +106,22 @@ fun DiaryScreen(
                     )
                 }
 
-                FilledTonalButton(onClick = { onOpenSearch(null) }) {
-                    Icon(
-                        imageVector = Icons.Rounded.Search,
-                        contentDescription = "Search UK PKU foods",
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text("Add Food")
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilledTonalIconButton(onClick = onOpenScanner) {
+                        Icon(
+                            imageVector = Icons.Rounded.QrCodeScanner,
+                            contentDescription = "Scan barcode or nutrition label"
+                        )
+                    }
+                    FilledTonalButton(onClick = { onOpenSearch(null) }) {
+                        Icon(
+                            imageVector = Icons.Rounded.Search,
+                            contentDescription = "Search UK PKU foods",
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Add Food")
+                    }
                 }
             }
         }

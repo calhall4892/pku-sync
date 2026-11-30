@@ -29,6 +29,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.health.connect.client.PermissionController
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import uk.pku.exchangepku.ui.scanner.BarcodeScannerScreen
+import uk.pku.exchangepku.ui.scanner.ScannerMode
 import uk.pku.exchangepku.ui.theme.ExchangePkuTheme
 
 class MainActivity : ComponentActivity() {
@@ -137,11 +139,26 @@ private fun ExchangePkuApp(viewModel: ExchangePkuViewModel = viewModel()) {
             uiState = uiState,
             engine = viewModel.engine,
             onDismiss = { viewModel.closeFoodSearch() },
+            onOpenScanner = { mode -> viewModel.openScanner(mode) },
             onSearchChange = { q, cat -> viewModel.updateSearch(q, cat) },
+            onSearchOnline = { viewModel.searchOpenFoodFactsOnline() },
             onLogCatalogFood = { product, qty, slot -> viewModel.logCatalogFood(product, qty, slot) },
-            onAddCustomFood = { name, brand, pro, kcal, carbs, fat, grams, slot ->
-                viewModel.addCustomFoodAndLog(name, brand, pro, kcal, carbs, fat, grams, slot)
+            onAddCustomFood = { name, brand, pro, kcal, carbs, fat, grams, slot, bc, asp, gel ->
+                viewModel.addCustomFoodAndLog(name, brand, pro, kcal, carbs, fat, grams, slot, bc, asp, gel)
             }
+        )
+    }
+
+    if (uiState.isScannerOpen) {
+        BarcodeScannerScreen(
+            initialMode = uiState.scannerInitialMode,
+            isLookingUpBarcode = uiState.isLookingUpBarcode,
+            statusMessage = uiState.scannerStatusMessage,
+            pendingUnfoundBarcode = uiState.pendingUnfoundBarcode,
+            onBarcodeDetected = { code -> viewModel.onBarcodeDetected(code) },
+            onOcrLabelParsed = { parsed, bc -> viewModel.onOcrLabelParsed(parsed, bc) },
+            onManualEntryForBarcode = { bc -> viewModel.openManualEntryForBarcode(bc) },
+            onDismiss = { viewModel.closeScanner() }
         )
     }
 }
@@ -156,6 +173,7 @@ private fun TabContent(
         AppTab.DIARY -> DiaryScreen(
             uiState = uiState,
             onOpenSearch = { category -> viewModel.openFoodSearch(category) },
+            onOpenScanner = { viewModel.openScanner(ScannerMode.BARCODE) },
             onAdjustManualExchanges = { delta -> viewModel.adjustTodayManualExchanges(delta) },
             onSelectBreakdownMode = { mode -> viewModel.setBreakdownMode(mode) },
             onCycleFoodClassification = { item -> viewModel.cycleFoodClassification(item) },
