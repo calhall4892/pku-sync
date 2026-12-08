@@ -91,6 +91,7 @@ dependencies {
 
     implementation(libs.okhttp)
     implementation(libs.coil.compose)
+    implementation(libs.guava.android)
 
     implementation(libs.androidx.health.connect)
     implementation(libs.androidx.glance)
