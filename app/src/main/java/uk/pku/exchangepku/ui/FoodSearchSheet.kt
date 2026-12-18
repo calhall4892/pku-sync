@@ -593,6 +593,7 @@ private fun CustomFoodEntryPane(
     }
     var servingGrams by remember { mutableStateOf("100") }
     var slot by remember { mutableStateOf(MealSlot.LUNCH) }
+    var showRawOcr by remember(prefill) { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -626,6 +627,38 @@ private fun CustomFoodEntryPane(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+
+        if (!prefill?.rawOcrText.isNullOrBlank()) {
+            OutlinedCard(shape = RoundedCornerShape(12.dp)) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 8.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = "Scanned Label Text (OCR)",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        TextButton(onClick = { showRawOcr = !showRawOcr }) {
+                            Text(if (showRawOcr) "Hide" else "Show")
+                        }
+                    }
+                    if (showRawOcr) {
+                        Text(
+                            text = prefill!!.rawOcrText!!,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
         }
 
         OutlinedTextField(

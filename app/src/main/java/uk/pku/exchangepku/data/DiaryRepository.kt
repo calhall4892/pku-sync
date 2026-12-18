@@ -10,6 +10,7 @@ import uk.pku.exchangepku.domain.DailyNutritionSummary
 import uk.pku.exchangepku.domain.DataSourceType
 import uk.pku.exchangepku.domain.FoodClassification
 import uk.pku.exchangepku.domain.FoodItemEntry
+import uk.pku.exchangepku.domain.FuzzyFoodMatcher
 import uk.pku.exchangepku.domain.ItemExchangeResult
 import uk.pku.exchangepku.domain.MealSlot
 import uk.pku.exchangepku.domain.MeasurementUnit
@@ -26,16 +27,27 @@ class DiaryRepository(
 ) {
 
     suspend fun searchFoods(query: String, categoryFilter: CatalogCategory? = null): List<FoodProductEntity> {
-        val clean = query.trim()
         val dao = database.foodProductDao()
-        return when {
-            clean.isNotEmpty() -> {
-                val results = dao.search(clean, limit = 50)
-                if (categoryFilter != null) results.filter { it.category == categoryFilter.name } else results
-            }
-            categoryFilter != null -> dao.getByCategory(categoryFilter.name)
-            else -> dao.getRecentAndPopular(limit = 50)
+        val allActive = if (categoryFilter != null) {
+            dao.getByCategory(categoryFilter.name)
+        } else {
+            dao.getAllActive()
         }
+        val searchables = allActive.map { entity ->
+            FuzzyFoodMatcher.SearchableItem(
+                item = entity,
+                name = entity.name,
+                brand = entity.brand,
+                keywords = "${entity.searchKeywords} ${entity.barcode.orEmpty()}",
+                isFavorite = entity.isFavorite,
+                lastUsedEpochMs = entity.lastUsedEpochMs
+            )
+        }
+        return FuzzyFoodMatcher.rankMatches(
+            query = query,
+            candidates = searchables,
+            limit = 50
+        )
     }
 
     suspend fun logCatalogProduct(

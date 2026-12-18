@@ -46,7 +46,8 @@ data class CustomFoodPrefill(
     val carbsPer100g: Double? = null,
     val fatPer100g: Double? = null,
     val hasAspartame: Boolean = false,
-    val hasGelatine: Boolean = false
+    val hasGelatine: Boolean = false,
+    val rawOcrText: String? = null
 )
 
 data class ExchangePkuUiState(
@@ -212,7 +213,8 @@ class ExchangePkuViewModel(application: Application) : AndroidViewModel(applicat
                     carbsPer100g = parsed.carbsPer100g,
                     fatPer100g = parsed.fatPer100g,
                     hasAspartame = parsed.containsAspartame,
-                    hasGelatine = parsed.containsGelatine
+                    hasGelatine = parsed.containsGelatine,
+                    rawOcrText = parsed.rawText.takeIf { it.isNotBlank() }
                 )
             )
         }

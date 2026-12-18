@@ -206,7 +206,7 @@ class OpenFoodFactsProvider(
 
     override suspend fun searchByQuery(query: String, limit: Int): List<FoodSearchCandidate> =
         withContext(Dispatchers.IO) {
-            val clean = query.trim()
+            val clean = query.trim().lowercase()
             if (clean.length < 2) return@withContext emptyList()
             val encoded = URLEncoder.encode(clean, "UTF-8")
             val url = "https://uk.openfoodfacts.org/cgi/search.pl?search_terms=$encoded&search_simple=1&action=process&json=1&page_size=$limit&fields=$FIELDS"

@@ -84,4 +84,29 @@ class NutritionLabelOcrParserTest {
         assertNull(blank.proteinPer100g)
         assertFalse(blank.hasAnyNutrient)
     }
+
+    @Test
+    fun `reconstructs multi-column UK nutrition tables from bounding-box lines`() {
+        // Simulates ML Kit putting left column labels in one block and right column values in another block
+        val scatteredLines = listOf(
+            // Left column (x = 40)
+            OcrTextLine("Energy", left = 40f, top = 100f, bottom = 130f),
+            OcrTextLine("Fat", left = 40f, top = 150f, bottom = 180f),
+            OcrTextLine("of which saturates", left = 40f, top = 195f, bottom = 225f),
+            OcrTextLine("Carbohydrate", left = 40f, top = 240f, bottom = 270f),
+            OcrTextLine("Proteln", left = 40f, top = 290f, bottom = 320f), // OCR typo L for i
+            // Right column (x = 320)
+            OcrTextLine("1890kJ / 452kcal", left = 320f, top = 102f, bottom = 132f),
+            OcrTextLine("18.5g", left = 320f, top = 152f, bottom = 182f),
+            OcrTextLine("2.1g", left = 320f, top = 197f, bottom = 227f),
+            OcrTextLine("64.2g", left = 320f, top = 242f, bottom = 272f),
+            OcrTextLine("6.3g", left = 320f, top = 292f, bottom = 322f)
+        )
+
+        val parsed = NutritionLabelOcrParser.parseFromLines(scatteredLines)
+        assertEquals(452.0, parsed.kcalPer100g!!, 0.01)
+        assertEquals(18.5, parsed.fatPer100g!!, 0.01)
+        assertEquals(64.2, parsed.carbsPer100g!!, 0.01)
+        assertEquals(6.3, parsed.proteinPer100g!!, 0.01)
+    }
 }

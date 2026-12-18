@@ -2,12 +2,14 @@ package uk.pku.exchangepku.ui.scanner
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.view.MotionEvent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.OptIn
 import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ExperimentalGetImage
+import androidx.camera.core.FocusMeteringAction
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
@@ -72,6 +74,7 @@ import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import uk.pku.exchangepku.domain.NutritionLabelOcrParser
+import uk.pku.exchangepku.domain.OcrTextLine
 import uk.pku.exchangepku.domain.ParsedNutritionLabel
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
@@ -271,7 +274,7 @@ fun BarcodeScannerScreen(
 
                     if (mode == ScannerMode.OCR_LABEL) {
                         Text(
-                            text = "Frame the Per 100g nutrition table & ingredients list inside the green box, then tap Capture.",
+                            text = "Tap the preview to focus on small print, frame the Per 100g table inside the green box, then tap Capture.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -394,6 +397,15 @@ private fun CameraPreviewWithMlKit(
         modifier = Modifier.fillMaxSize(),
         factory = { ctx ->
             val previewView = PreviewView(ctx)
+            previewView.setOnTouchListener { view, event ->
+                if (event.action == MotionEvent.ACTION_UP) {
+                    val point = previewView.meteringPointFactory.createPoint(event.x, event.y)
+                    val action = FocusMeteringAction.Builder(point).build()
+                    boundCamera?.cameraControl?.startFocusAndMetering(action)
+                    view.performClick()
+                }
+                true
+            }
             val cameraProviderFuture = ProcessCameraProvider.getInstance(ctx)
             cameraProviderFuture.addListener({
                 val cameraProvider = cameraProviderFuture.get()
@@ -435,7 +447,21 @@ private fun CameraPreviewWithMlKit(
                             }
                             textRecognizer.process(inputImage)
                                 .addOnSuccessListener { visionText ->
-                                    val parsed = NutritionLabelOcrParser.parse(visionText.text)
+                                    val ocrLines = visionText.textBlocks.flatMap { block ->
+                                        block.lines.mapNotNull { line ->
+                                            val box = line.boundingBox ?: return@mapNotNull null
+                                            OcrTextLine(
+                                                text = line.text,
+                                                left = box.left.toFloat(),
+                                                top = box.top.toFloat(),
+                                                bottom = box.bottom.toFloat()
+                                            )
+                                        }
+                                    }
+                                    val parsed = NutritionLabelOcrParser.parseFromLines(
+                                        lines = ocrLines,
+                                        fallbackRawText = visionText.text
+                                    )
                                     onOcrCompleted(parsed)
                                 }
                                 .addOnFailureListener {
